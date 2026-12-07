@@ -1,0 +1,1852 @@
+<!--
+================================================================================
+ANTEPRIMA UNICA PRIVATA PER LA SIG.RA ROSA ("Forme di Stagione")
+================================================================================
+COME CARICARLA SU GOOGLE SITES IN MODALITÀ PRIVATA (4 passaggi):
+1. Apri sites.google.com > Sito vuoto (o una pagina vuota di prova).
+2. Clicca su "Condividi con altri" (omino con +) > Accesso generale >
+   Sito pubblicato: imposta "Con limitazioni" e aggiungi l'email della
+   Sig.ra Rosa come "Visualizzatore di contenuti pubblicati".
+3. Nella pagina vuota fai: Inserisci > Incorpora > Incorpora codice, incolla
+   TUTTO questo file, premi Avanti > Inserisci, allarga il riquadro a tutta
+   larghezza e allunga il bordo inferiore (es. 1600-2200 px) finché scorre bene.
+4. Premi "Pubblica" (indirizzo: formedistagione) e apri il link dal telefono!
+================================================================================
+-->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forme di Stagione — Anteprima Privata Sig.ra Rosa</title>
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --bg-alt: #F2EDE4;
+      --white: #FFFFFF;
+      --text: #2C2A29;
+      --muted: #6B5E53;
+      --wood: #8C7A6B;
+      --border: #DDD3C6;
+      --primary: #4F6347;
+      --primary-hover: #3E4F37;
+      --secondary: #8B3A3A;
+      --secondary-hover: #712E2E;
+      --radius: 10px;
+      --max-w: 1020px;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; }
+
+    .preview-strip {
+      background: #2C2A29;
+      color: #FAF8F5;
+      font-size: 12px;
+      text-align: center;
+      padding: 7px 12px;
+    }
+
+    /* Header e Menu */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 248, 245, 0.97);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-link {
+      text-decoration: none;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .brand-tag {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .nav-item { position: relative; }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-btn:hover, .nav-btn.is-active {
+      background: var(--bg-alt);
+      color: var(--primary);
+    }
+
+    .nav-btn.is-cta {
+      background: var(--primary);
+      color: #FFFFFF;
+      margin-left: 4px;
+    }
+
+    .nav-btn.is-cta:hover {
+      background: var(--primary-hover);
+      color: #FFFFFF;
+    }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 225px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      box-shadow: 0 8px 22px rgba(44, 42, 41, 0.12);
+      padding: 6px;
+      z-index: 50;
+    }
+
+    .nav-item:hover .dropdown { display: block; }
+
+    .dd-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .dd-btn:hover {
+      background: var(--bg-alt);
+      color: var(--primary);
+    }
+
+    /* Pagine e Sezioni */
+    .page-view { display: none; }
+    .page-view.is-active { display: block; }
+
+    .sec { padding: 30px 16px; }
+    .sec-1 { background: var(--bg); }
+    .sec-2 { background: var(--bg-alt); }
+    .sec-3 { background: var(--primary); color: #FFFFFF; }
+
+    .wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+    }
+
+    .h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.18;
+      margin-bottom: 10px;
+    }
+
+    .h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(21px, 3vw, 27px);
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .h3 {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      line-height: 1.3;
+      margin-bottom: 7px;
+    }
+
+    .lead {
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 740px;
+    }
+
+    .sec-3 .lead { color: rgba(255,255,255,0.92); }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+    }
+
+    .btn-primary { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-secondary { background: var(--secondary); color: #FFFFFF; border-color: var(--secondary); }
+    .btn-secondary:hover { background: var(--secondary-hover); }
+
+    .btn-outline { background: transparent; color: var(--primary); border-color: var(--primary); }
+    .btn-outline:hover { background: #E9EFE6; }
+
+    .btn-white { background: #FFFFFF; color: var(--primary); border-color: #FFFFFF; }
+    .btn-white:hover { background: var(--bg-alt); }
+
+    /* Layout blocchi */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .photo-slot {
+      background: linear-gradient(135deg, #EDE4D5 0%, #DFD2BE 100%);
+      border: 1.5px dashed var(--wood);
+      border-radius: var(--radius);
+      padding: 18px;
+      min-height: 185px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .photo-slot strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 4px;
+      font-size: 13.5px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card p { font-size: 14px; }
+
+    .card-meta {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 4px;
+    }
+
+    .card-meta.is-salumi { color: var(--secondary); }
+
+    .split-rosa {
+      display: grid;
+      grid-template-columns: 0.78fr 1.4fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .producer-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--secondary);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .note-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--wood);
+      border-radius: 8px;
+      padding: 13px 15px;
+      margin-top: 16px;
+      font-size: 14px;
+    }
+
+    /* Catalogo prodotti */
+    .prod-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .prod-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .prod-card .photo-slot { min-height: 155px; padding: 12px; font-size: 12px; }
+    .prod-status { font-size: 12px; font-weight: 700; color: var(--primary); margin-bottom: 3px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
+    .badge {
+      font-size: 11.5px;
+      font-weight: 600;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .prod-line { font-size: 13.5px; margin-top: 6px; }
+    .prod-line strong { color: var(--muted); }
+
+    /* ================= WIDGET 1: PROSSIMO MERCATO ================= */
+    .pm-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-top: 14px;
+      box-shadow: 0 2px 8px rgba(44, 42, 41, 0.05);
+    }
+
+    .pm-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .pm-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-alt);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .pm-badge.is-today {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .pm-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+    .pm-date { font-size: 13px; font-weight: 600; color: var(--muted); }
+
+    .pm-main {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .pm-title { font-family: var(--font-serif); font-size: 21px; margin-bottom: 5px; }
+    .pm-meta { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13.5px; }
+    .pm-note { margin-top: 5px; font-size: 12.5px; color: var(--muted); }
+
+    .pm-actions { display: flex; flex-direction: column; gap: 8px; min-width: 210px; flex: 0 0 auto; }
+    .pm-strip {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .pm-pill {
+      display: block;
+      text-decoration: none;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 8px;
+    }
+
+    .pm-pill.is-active { background: #E9EFE6; border-color: var(--primary); }
+    .pm-pill-day { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--muted); }
+    .pm-pill.is-active .pm-pill-day { color: var(--primary); }
+    .pm-pill-city { display: block; font-size: 13px; font-weight: 700; color: var(--text); }
+
+    /* ================= WIDGET 2: PRENOTA WHATSAPP ================= */
+    .wa-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      box-shadow: 0 2px 10px rgba(44, 42, 41, 0.05);
+    }
+
+    .wa-step { margin-bottom: 16px; }
+    .wa-step-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 9px;
+    }
+
+    .wa-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .wa-market-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .wa-market-btn {
+      text-align: left;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .wa-market-btn.is-selected { background: #E9EFE6; border-color: var(--primary); }
+    .wa-m-day { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--primary); }
+    .wa-m-city { display: block; font-size: 14px; font-weight: 700; color: var(--text); }
+    .wa-m-place { display: block; font-size: 12px; color: var(--muted); }
+
+    .wa-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 9px; }
+    .wa-tab-btn {
+      flex: 1 1 130px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      background: var(--bg-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .wa-tab-btn.is-active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+    .wa-tab-btn.is-salumi.is-active { background: var(--secondary); border-color: var(--secondary); }
+    .wa-tab-count { font-size: 11px; padding: 1px 6px; border-radius: 999px; background: rgba(255,255,255,0.25); }
+    .wa-tab-btn:not(.is-active) .wa-tab-count { background: var(--white); color: var(--muted); }
+
+    .wa-cat-banner {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--secondary);
+      border-radius: 7px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .wa-cat-banner a { color: var(--secondary); font-weight: 700; text-decoration: underline; }
+
+    .wa-prod-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px;
+    }
+    .wa-prod-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 9px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .wa-prod-item.is-checked { background: #EDF3EA; border-color: var(--primary); }
+    .wa-prod-item input { margin-top: 2px; width: 16px; height: 16px; accent-color: var(--primary); flex-shrink: 0; }
+    .wa-prod-name { display: block; font-weight: 600; line-height: 1.25; }
+    .wa-prod-note { display: block; font-size: 11px; color: var(--muted); }
+
+    .wa-sel-box {
+      margin-top: 9px;
+      padding: 8px 10px;
+      background: var(--white);
+      border: 1px dashed var(--wood);
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .wa-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .wa-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .wa-chip button { border: none; background: transparent; color: var(--secondary); font-weight: 700; cursor: pointer; font-size: 14px; }
+
+    .wa-two-col { display: grid; grid-template-columns: 1fr 1.3fr; gap: 12px; }
+    .wa-input, .wa-textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 11px;
+    }
+    .wa-textarea { min-height: 66px; resize: vertical; }
+    .wa-error {
+      display: none;
+      margin-bottom: 10px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: #F9EAEA;
+      border: 1px solid var(--secondary);
+      color: var(--secondary);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .wa-error.is-visible { display: block; }
+    .wa-btn-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .wa-btn-main:hover { background: var(--primary-hover); }
+    .wa-sec-row {
+      margin-top: 9px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .wa-copy-btn {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* ================= WIDGET 3: RICETTARIO ================= */
+    .rc-bar {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .rc-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .rc-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .rc-pill-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .rc-pill-btn.is-active { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+    .rc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .rc-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+    }
+    .rc-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: #E9EFE6;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .rc-badge.is-salumi { color: var(--secondary); background: #F6EAEA; }
+    .rc-detail {
+      display: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .rc-detail.is-visible { display: block; }
+    .rc-detail-cols { display: grid; grid-template-columns: 0.9fr 1.3fr; gap: 16px; margin-top: 12px; }
+    .rc-ing-box { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 13px; }
+    .rc-tip {
+      margin-top: 14px;
+      background: var(--bg-alt);
+      border-left: 4px solid var(--wood);
+      border-radius: 6px;
+      padding: 11px 13px;
+      font-size: 13.5px;
+    }
+    .rc-btn-suggest {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--secondary);
+      background: var(--secondary);
+      color: #FFFFFF;
+      cursor: pointer;
+    }
+    .rc-btn-suggest:hover { background: var(--secondary-hover); }
+    .rc-author-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+    .rc-rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #B87B1F;
+      background: #FFF9EE;
+      border: 1px solid #E6D3B3;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .rc-rate-box {
+      margin-top: 14px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 13px;
+    }
+    .rc-stars-row { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 8px 0 10px; }
+    .rc-star-btn {
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 19px;
+      line-height: 1;
+      padding: 5px 9px;
+      color: #B5ABA0;
+      cursor: pointer;
+    }
+    .rc-star-btn.is-on { color: #B87B1F; background: #FFF8EB; border-color: #DFC392; }
+    .rc-reviews-box {
+      margin-top: 14px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px;
+    }
+    .rc-review-item { padding: 7px 0; border-top: 1px solid #EFEAE2; font-size: 13.5px; }
+    .rc-review-item:first-of-type { border-top: none; padding-top: 0; }
+
+    /* Footer */
+    .site-footer {
+      background: #2C2A29;
+      color: #FAF8F5;
+      padding: 24px 16px;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .footer-inner { max-width: var(--max-w); margin: 0 auto; display: flex; flex-direction: column; gap: 5px; }
+    .footer-muted { color: #D5CCC0; font-size: 12px; }
+
+    @media (max-width: 780px) {
+      .menu-toggle { display: inline-block; }
+      .nav-list { display: none; width: 100%; flex-direction: column; align-items: stretch; padding-top: 8px; }
+      .nav-list.is-open { display: flex; }
+      .dropdown { position: static; box-shadow: none; border: none; background: var(--bg-alt); margin-top: 4px; }
+      .hero-grid, .grid-3, .grid-2, .split-rosa, .prod-card, .wa-prod-grid, .wa-two-col, .rc-grid, .rc-detail-cols {
+        grid-template-columns: 1fr;
+      }
+      .pm-actions { width: 100%; min-width: 0; }
+      .pm-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-strip">
+    Anteprima Privata Sig.ra Rosa · <strong>Forme di Stagione</strong> (spazi grigi pronti per le foto reali del banco)
+  </div>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand-link" href="#home" data-page="home">
+        <span class="brand-name">Forme di Stagione</span>
+        <span class="brand-tag">Roccamonfina · Venafro · Teano · Galluccio</span>
+      </a>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu ☰</button>
+      <ul id="nav-list" class="nav-list">
+        <li class="nav-item"><button class="nav-btn is-active" data-page="home" type="button">Home</button></li>
+        <li class="nav-item">
+          <button class="nav-btn" data-page="prodotti" type="button">I Prodotti ▾</button>
+          <div class="dropdown">
+            <button class="dd-btn" data-page="prodotti" type="button">Tutte le famiglie</button>
+            <button class="dd-btn" data-page="pecora" type="button">Formaggi di Pecora</button>
+            <button class="dd-btn" data-page="bovino" type="button">Formaggi di Latte Bovino</button>
+            <button class="dd-btn" data-page="salumi" type="button">Salumi Artigianali (Antonucci)</button>
+          </div>
+        </li>
+        <li class="nav-item"><button class="nav-btn" data-page="territori" type="button">Territori e Tradizione</button></li>
+        <li class="nav-item"><button class="nav-btn" data-page="ricette" type="button">Le Ricette</button></li>
+        <li class="nav-item"><button class="nav-btn" data-page="mercati" type="button">I 4 Mercati</button></li>
+        <li class="nav-item"><button class="nav-btn is-cta" data-page="prenota" type="button">Prenota e Ritira</button></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 1. HOME ==================== -->
+    <section id="page-home" class="page-view is-active">
+      <div class="sec sec-1">
+        <div class="wrap hero-grid">
+          <div>
+            <h1 class="h1">Forme di Stagione</h1>
+            <p class="lead">
+              Formaggi di pecora, caciocavalli, scamorze, ricotte e salumi artigianali ai mercati settimanali di
+              <strong>Roccamonfina, Venafro, Teano e Galluccio</strong>.
+            </p>
+            <div class="btn-row">
+              <button class="btn btn-primary" data-page="prodotti" type="button">Scopri i Prodotti</button>
+              <button class="btn btn-outline" data-page="prenota" type="button">Prenota per il Mercato</button>
+            </div>
+          </div>
+          <div class="photo-slot">
+            <strong>[Foto Hero Orizzontale]</strong>
+            Tagliere con forme aperte di pecorino, caciocavallo e salumi su legno naturale.
+          </div>
+        </div>
+      </div>
+
+      <div class="sec sec-2">
+        <div class="wrap">
+          <h2 class="h2">Dove trovarci questa settimana</h2>
+          <p class="lead">Siamo in piazza ogni settimana dalle 08:00 alle 12:00. Qui sotto vedi subito il prossimo appuntamento e la posizione su Google Maps.</p>
+          <div id="pm-home"></div>
+        </div>
+      </div>
+
+      <div class="sec sec-1">
+        <div class="wrap">
+          <h2 class="h2">Cosa portiamo al banco</h2>
+          <p class="lead">Ogni settimana scegliamo forme e stagionature che seguono la stagione naturale del latte e della lavorazione artigianale.</p>
+          <div class="grid-3">
+            <article class="card">
+              <div>
+                <div class="card-meta">Latte di Pecora</div>
+                <h3 class="h3">Formaggi di Pecora</h3>
+                <p>Pecorini da latte intero pastorizzato, caglio e sale: dal fresco senza sale e primo sale fino allo scamosciato, agli stagionati 90–360 giorni, al maturo al timo, alle varianti aromatiche e alla ricotta fresca e marzellina.</p>
+              </div>
+              <button class="btn btn-outline" data-page="pecora" type="button">Vedi i pecorini</button>
+            </article>
+            <article class="card">
+              <div>
+                <div class="card-meta">Latte di Mucca</div>
+                <h3 class="h3">Formaggi di Latte Bovino</h3>
+                <p>Latte di mucca, caglio e sale lavorati a pasta filata: scamorze e scamorzine fresche accanto a caciocavalli freschi di 7 giorni, semistagionati da 30–60 giorni e stagionati da 180 giorni e oltre.</p>
+              </div>
+              <button class="btn btn-outline" data-page="bovino" type="button">Vedi i vaccini</button>
+            </article>
+            <article class="card">
+              <div>
+                <div class="card-meta is-salumi">Salumificio Antonucci · Alife</div>
+                <h3 class="h3">Salumi Artigianali</h3>
+                <p>Salumi a stagionatura naturale selezionati esclusivamente dal <strong>Salumificio Antonucci di Alife (CE)</strong>, realtà artigianale del Matese: soppressate, salsicce, salami, capocolli e tagli stagionati.</p>
+              </div>
+              <button class="btn btn-secondary" data-page="salumi" type="button">Vedi i salumi</button>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec sec-2">
+        <div class="wrap split-rosa">
+          <div class="photo-slot">
+            <strong>[Foto Sobria al Banco]</strong>
+            Mani al taglio o ritratto naturale dietro alle forme.
+          </div>
+          <div>
+            <h2 class="h2">La selezione di Rosa</h2>
+            <p>
+              Ogni forma che arriva sul banco viene scelta guardando la stagionatura reale, la consistenza della pasta e il profumo al taglio. Non portiamo tutto tutto l'anno nello stesso modo: quando una lavorazione è al punto giusto la consigliamo, altrimenti aspettiamo la settimana successiva. Al banco siamo sempre pronti a suggerire la stagionatura adatta al piatto che hai in mente.
+            </p>
+            <div class="btn-row">
+              <button class="btn btn-outline" data-page="territori" type="button">Scopri territori e lavorazioni →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec sec-1">
+        <div class="wrap">
+          <h2 class="h2">Idee semplici per la cucina di casa</h2>
+          <p class="lead">Tre spunti veloci per portare in tavola i formaggi e i salumi del banco, senza ricette complicate.</p>
+          <div class="grid-3">
+            <article class="card"><div><div class="card-meta">Pecorino fresco senza sale</div><h3 class="h3">Crostini caldi con miele di castagno e noci</h3><p>Pane caldo, fette morbide di pecorino dolce senza sale, un filo di miele di castagno e noci. Pronto in dieci minuti.</p></div></article>
+            <article class="card"><div><div class="card-meta">Pecorino scamosciato</div><h3 class="h3">Mezze maniche cremosissime e pepe</h3><p>La pasta elastica dello scamosciato si scioglie con poca acqua di cottura creando una crema dolce e avvolgente.</p></div></article>
+            <article class="card"><div><div class="card-meta">Caciocavallo fresco (7 gg)</div><h3 class="h3">Caciocavallo alla piastra con erbe</h3><p>Fette spesse scottate un minuto per lato su piastra ben calda, da servire subito con origano o timo fresco.</p></div></article>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" data-page="ricette" type="button">Apri tutte le ricette</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec sec-3">
+        <div class="wrap">
+          <h2 class="h2">Vuoi trovare il tuo pezzo già pronto al banco?</h2>
+          <p class="lead">Scegli i formaggi o i salumi dal sito, invia la richiesta su WhatsApp e passa a ritirare al tuo mercato settimanale tra le 08:00 e le 12:00 senza attese.</p>
+          <div class="btn-row">
+            <button class="btn btn-white" data-page="prenota" type="button">Prenota ora per il prossimo mercato</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. I PRODOTTI ==================== -->
+    <section id="page-prodotti" class="page-view">
+      <div class="sec sec-1">
+        <div class="wrap">
+          <h1 class="h1">I Nostri Prodotti</h1>
+          <p class="lead">Tutti i formaggi e i salumi che portiamo nei mercati di Roccamonfina, Venafro, Teano e Galluccio nascono da lavorazioni artigianali e seguono i ritmi della stagione.</p>
+          <div class="note-box">Puoi prenotare qualsiasi referenza per il mercato della settimana inviando un messaggio rapido su WhatsApp: se hai bisogno di una pezzatura specifica o di una stagionatura più dolce o più saporita, ti basta scriverlo nelle note.</div>
+        </div>
+      </div>
+      <div class="sec sec-2">
+        <div class="wrap grid-3">
+          <article class="card"><div><div class="card-meta">8 Schede</div><h3 class="h3">Formaggi di Pecora</h3><p>Latte intero di pecora pastorizzato, caglio e sale: dal fresco senza sale allo stagionato 360 giorni, maturo al timo, aromatizzati, ricotta fresca e marzellina.</p></div><button class="btn btn-primary" data-page="pecora" type="button">Apri Formaggi di Pecora</button></article>
+          <article class="card"><div><div class="card-meta">4 Schede</div><h3 class="h3">Formaggi di Latte Bovino</h3><p>Latte di mucca, caglio e sale: scamorze e scamorzine fresche, caciocavalli freschi (7 gg), semistagionati (30–60 gg) e stagionati (180+ gg).</p></div><button class="btn btn-primary" data-page="bovino" type="button">Apri Latte Bovino</button></article>
+          <article class="card"><div><div class="card-meta is-salumi">Salumificio Antonucci · Alife</div><h3 class="h3">Salumi Artigianali</h3><p>Esclusivamente dal Salumificio Antonucci di Alife (CE): soppressata, salsiccia dolce e piccante, salame tipo Napoli, capocollo, pancetta, guanciale e filone.</p></div><button class="btn btn-secondary" data-page="salumi" type="button">Apri Salumi Artigianali</button></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2a. PECORA -->
+    <section id="page-pecora" class="page-view">
+      <div class="sec sec-1">
+        <div class="wrap">
+          <div class="card-meta">Catalogo · Latte Intero di Pecora Pastorizzato</div>
+          <h1 class="h1">Formaggi di Pecora</h1>
+          <p class="lead">Ottenuti da <strong>latte intero di pecora pastorizzato, caglio e sale</strong>: dal fresco senza sale al primo sale, allo scamosciato, agli stagionati da 90 a 360 giorni, al tipico formaggio maturo al timo delle nostre zone, alle varianti aromatiche e alla ricotta fresca e marzellina.</p>
+        </div>
+      </div>
+      <div class="sec sec-2">
+        <div class="wrap">
+          <div id="list-pecora" class="prod-list"></div>
+          <div class="btn-row">
+            <button class="btn btn-outline" data-page="bovino" type="button">Vai a Latte Bovino →</button>
+            <button class="btn btn-outline" data-page="salumi" type="button">Vai a Salumi Artigianali →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2b. BOVINO -->
+    <section id="page-bovino" class="page-view">
+      <div class="sec sec-1">
+        <div class="wrap">
+          <div class="card-meta">Catalogo · Latte di Mucca, Caglio e Sale</div>
+          <h1 class="h1">Formaggi di Latte Bovino</h1>
+          <p class="lead">Pasta filata lavorata con <strong>latte di mucca, caglio e sale</strong>: scamorze e scamorzine fresche e caciocavalli seguiti dai 7 giorni fino a 30–60 e oltre 180 giorni di stagionatura.</p>
+        </div>
+      </div>
+      <div class="sec sec-2">
+        <div class="wrap">
+          <div id="list-bovino" class="prod-list"></div>
+          <div class="btn-row">
+            <button class="btn btn-outline" data-page="pecora" type="button">← Torna a Formaggi di Pecora</button>
+            <button class="btn btn-outline" data-page="salumi" type="button">Vai a Salumi Artigianali →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2c. SALUMI -->
+    <section id="page-salumi" class="page-view">
+      <div class="sec sec-1">
+        <div class="wrap">
+          <div class="card-meta is-salumi">Catalogo · Salumificio Antonucci di Alife (CE)</div>
+          <h1 class="h1">Salumi Artigianali</h1>
+          <p class="lead">Tutti i salumi stagionati presenti sul banco provengono esclusivamente dal <strong>Salumificio Antonucci di Alife (CE)</strong>, azienda artigianale a conduzione familiare del territorio del Matese.</p>
+          <div class="producer-box">
+            <div>
+              <strong>Catalogo completo del produttore</strong><br />
+              <span style="font-size:13px; color:var(--muted);">Vuoi approfondire tutte le lavorazioni tradizionali del Salumificio Antonucci?</span>
+            </div>
+            <a class="btn btn-secondary" href="https://www.salumificioantonucci.it/?page_id=3363" target="_blank" rel="noopener noreferrer">Scopri tutti i salumi sul sito Antonucci ↗</a>
+          </div>
+        </div>
+      </div>
+      <div class="sec sec-2">
+        <div class="wrap">
+          <div id="list-salumi" class="prod-list"></div>
+          <div class="btn-row">
+            <button class="btn btn-outline" data-page="pecora" type="button">← Formaggi di Pecora</button>
+            <button class="btn btn-outline" data-page="bovino" type="button">Formaggi di Latte Bovino →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. TERRITORI E TRADIZIONE ==================== -->
+    <section id="page-territori" class="page-view">
+      <div class="sec sec-1">
+        <div class="wrap">
+          <h1 class="h1">Territori e Tradizione</h1>
+          <p class="lead">Il legame tra i nostri mercati, i pascoli tra Alto Casertano e Molise e il tempo giusto di ogni lavorazione.</p>
+        </div>
+      </div>
+      <div class="sec sec-2">
+        <div class="wrap">
+          <h2 class="h2">Tra Alto Casertano, Roccamonfina e Molise</h2>
+          <p style="margin-bottom:10px;">I quattro mercati che raggiungiamo ogni settimana — Roccamonfina, Venafro, Teano e Galluccio — disegnano un territorio di colline vulcaniche, castagneti, pascoli e piccoli paesi legati da una stessa cultura contadina.</p>
+          <p>Proprio nelle zone di <strong>Teano, Galluccio e Roccamonfina</strong> affonda le radici una delle lavorazioni più caratteristiche del nostro banco: il <strong>formaggio maturo di pecora aromatizzato con timo</strong>, insieme alla <strong>ricotta stagionata di forma allungata</strong> conosciuta come <strong>marzellina</strong>.</p>
+        </div>
+      </div>
+      <div class="sec sec-1">
+        <div class="wrap">
+          <h2 class="h2">I segreti delle lavorazioni</h2>
+          <div class="grid-3">
+            <article class="card"><div><h3 class="h3">Dal fresco senza sale ai 360 giorni</h3><p>Latte intero di pecora pastorizzato, caglio e sale: dolcezza lattica nel fresco senza sale, equilibrio nel primo sale, pasta morbida nello scamosciato e carattere pieno dagli 90 fino ai 360 giorni.</p></div></article>
+            <article class="card"><div><h3 class="h3">Pasta filata vaccina</h3><p>Latte di mucca, caglio e sale: scamorze e scamorzine fresche e caciocavalli seguiti dai 7 giorni (perfetti sulla piastra) ai 30–60 giorni fino a oltre 180 giorni.</p></div></article>
+            <article class="card"><div><h3 class="h3">Salumi del Matese (Alife)</h3><p>Esclusivamente dal <strong>Salumificio Antonucci di Alife (CE)</strong>: tagli suini selezionati, budello naturale e asciugatura graduale senza forzature.</p></div><a class="btn btn-outline" href="https://www.salumificioantonucci.it/?page_id=3363" target="_blank" rel="noopener noreferrer">Sito Salumificio Antonucci ↗</a></article>
+          </div>
+        </div>
+      </div>
+      <div class="sec sec-2">
+        <div class="wrap split-rosa">
+          <div class="photo-slot"><strong>[Foto Banco / Lavoro]</strong>Rosa al banco mentre incarta una forma o controlla un taglio.</div>
+          <div>
+            <h2 class="h2">Il lavoro al banco, settimana dopo settimana</h2>
+            <p style="margin-bottom:10px;">Chi viene al mercato cerca fiducia: sapere cosa mette in tavola e trovare qualcuno che conosca ciò che vende. Il nostro lavoro comincia prima delle otto del mattino, scegliendo le forme alla giusta maturazione e lasciando riposare ancora ciò che non è pronto per il taglio.</p>
+            <p>Al banco preferiamo consigliare una mezza forma diversa dal solito, se in quella settimana è al suo meglio, piuttosto che vendere qualcosa fuori tempo.</p>
+            <div class="btn-row">
+              <button class="btn btn-primary" data-page="prodotti" type="button">Esplora i Prodotti</button>
+              <button class="btn btn-outline" data-page="mercati" type="button">Vedi giorni e piazze</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. LE RICETTE ==================== -->
+    <section id="page-ricette" class="page-view">
+      <div class="sec sec-1">
+        <div class="wrap">
+          <h1 class="h1">Le Ricette del Banco</h1>
+          <p class="lead">Piatti semplici, di casa e veloci da preparare, pensati attorno ai nostri pecorini, caciocavalli, ricotte e salumi. Filtra per prodotto del banco e apri ogni scheda.</p>
+        </div>
+      </div>
+      <div class="sec sec-2">
+        <div class="wrap">
+          <div id="rc-root"></div>
+          <div class="note-box"><strong>Un consiglio su misura al banco:</strong> vuoi sostituire lo stagionato con il formaggio maturo al timo o usare la marzellina al peperoncino? Chiedicelo al mercato o su WhatsApp prima di passare.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. I 4 MERCATI ==================== -->
+    <section id="page-mercati" class="page-view">
+      <div class="sec sec-1">
+        <div class="wrap">
+          <h1 class="h1">I 4 Mercati Settimanali</h1>
+          <p class="lead">Ci trovi in piazza quattro mattine a settimana, sempre dalle <strong>08:00 alle 12:00</strong>.</p>
+          <div id="pm-mercati"></div>
+        </div>
+      </div>
+      <div class="sec sec-2">
+        <div class="wrap">
+          <h2 class="h2">Calendario e Posizioni Esatte</h2>
+          <div class="grid-2">
+            <article class="card"><div><div class="card-meta">Ogni Lunedì · 08:00 – 12:00</div><h3 class="h3">Roccamonfina (CE)</h3><p><strong>Luogo:</strong> Piazza Nicola Amore, Roccamonfina</p></div><a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Piazza+Nicola+Amore,+Roccamonfina+CE" target="_blank" rel="noopener noreferrer">Apri su Google Maps ↗</a></article>
+            <article class="card"><div><div class="card-meta">Ogni Mercoledì · 08:00 – 12:00</div><h3 class="h3">Venafro (IS)</h3><p><strong>Luogo:</strong> Via Maiella, Venafro</p></div><a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Via+Maiella,+Venafro+IS" target="_blank" rel="noopener noreferrer">Apri su Google Maps ↗</a></article>
+            <article class="card"><div><div class="card-meta">Ogni Sabato · 08:00 – 12:00</div><h3 class="h3">Teano (CE)</h3><p><strong>Luogo:</strong> Piazza Vescovato, Teano</p></div><a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Piazza+Vescovato,+Teano+CE" target="_blank" rel="noopener noreferrer">Apri su Google Maps ↗</a></article>
+            <article class="card"><div><div class="card-meta">Ogni Domenica · 08:00 – 12:00</div><h3 class="h3">Galluccio (CE)</h3><p><strong>Luogo:</strong> Via Mazzini, Galluccio</p></div><a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Via+Mazzini,+Galluccio+CE" target="_blank" rel="noopener noreferrer">Apri su Google Maps ↗</a></article>
+          </div>
+        </div>
+      </div>
+      <div class="sec sec-1">
+        <div class="wrap grid-2">
+          <div class="note-box" style="margin-top:0;"><strong>Come trovarci in piazza:</strong><br />Siamo tra i banchi alimentari della piazza: se è la prima volta che passi o non ci individui subito, scrivici su WhatsApp o chiamaci al <strong>320 887 0703</strong> e ti diamo subito il punto preciso.</div>
+          <div class="note-box" style="margin-top:0;"><strong>Ritiro prenotazioni:</strong><br />Quando arrivi al banco ti basta dire il tuo nome: la tua busta è già preparata con cura e conservata al fresco, senza attese.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. PRENOTA E RITIRA ==================== -->
+    <section id="page-prenota" class="page-view">
+      <div class="sec sec-1">
+        <div class="wrap">
+          <h1 class="h1">Prenota e Ritira al Mercato</h1>
+          <p class="lead">Scegli con calma da casa, scrivici su WhatsApp e ritira direttamente al banco senza attese. Nessuna registrazione e nessun pagamento online.</p>
+          <div class="grid-3">
+            <div class="card"><div><div class="card-meta">1. Scegli</div><p>Seleziona il mercato della settimana e spunta formaggi e salumi nel modulo qui sotto.</p></div></div>
+            <div class="card"><div><div class="card-meta">2. Invia su WhatsApp</div><p>Inserisci il nome (e note su taglio o stagionatura): il testo si prepara in automatico.</p></div></div>
+            <div class="card"><div><div class="card-meta">3. Ritira al banco</div><p>Ricevi conferma su WhatsApp e passa al mercato tra le 08:00 e le 12:00 a ritirare la busta pronta.</p></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="sec sec-2">
+        <div class="wrap">
+          <div id="wa-root"></div>
+          <div class="note-box">
+            <strong>Contatti diretti di riserva:</strong><br />
+            WhatsApp / Telefono principale: <a href="tel:+393208870703" target="_blank" rel="noopener noreferrer"><strong>320 887 0703</strong></a> (<a href="https://wa.me/393208870703" target="_blank" rel="noopener noreferrer">Chat WhatsApp</a>) ·
+            Secondario: <a href="tel:+393293154460" target="_blank" rel="noopener noreferrer"><strong>329 315 4460</strong></a> (<a href="https://wa.me/393293154460" target="_blank" rel="noopener noreferrer">Chat WhatsApp</a>)
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <strong>Forme di Stagione · Formaggi artigianali di pecora, latticini vaccini e salumi del Salumificio Antonucci (Alife)</strong>
+      <span>Mercati (08:00 – 12:00): Lunedì Roccamonfina (P.zza N. Amore) · Mercoledì Venafro (Via Maiella) · Sabato Teano (P.zza Vescovato) · Domenica Galluccio (Via Mazzini)</span>
+      <span>Prenotazioni WhatsApp: 320 887 0703 · 329 315 4460</span>
+      <span class="footer-muted">Prodotti artigianali soggetti a stagionalità. Vetrina informativa con prenotazione diretta per il ritiro al banco. Immagini illustrative in attesa degli scatti reali dal banco.</span>
+    </div>
+  </footer>
+
+  <script>
+    const CONFIG = {
+      nomeBrand: "Forme di Stagione",
+      whatsappPrimario: "393208870703",
+      whatsappSecondario: "393293154460",
+      mercati: [
+        { id: "roccamonfina", dow: 1, nomeGiorno: "Lunedì", breve: "Lun", comune: "Roccamonfina", prov: "CE", orario: "08:00 – 12:00", oraInizio: 8, oraFine: 12, luogo: "Piazza Nicola Amore", mapsUrl: "https://www.google.com/maps/search/?api=1&query=Piazza+Nicola+Amore,+Roccamonfina+CE" },
+        { id: "venafro", dow: 3, nomeGiorno: "Mercoledì", breve: "Mer", comune: "Venafro", prov: "IS", orario: "08:00 – 12:00", oraInizio: 8, oraFine: 12, luogo: "Via Maiella", mapsUrl: "https://www.google.com/maps/search/?api=1&query=Via+Maiella,+Venafro+IS" },
+        { id: "teano", dow: 6, nomeGiorno: "Sabato", breve: "Sab", comune: "Teano", prov: "CE", orario: "08:00 – 12:00", oraInizio: 8, oraFine: 12, luogo: "Piazza Vescovato", mapsUrl: "https://www.google.com/maps/search/?api=1&query=Piazza+Vescovato,+Teano+CE" },
+        { id: "galluccio", dow: 0, nomeGiorno: "Domenica", breve: "Dom", comune: "Galluccio", prov: "CE", orario: "08:00 – 12:00", oraInizio: 8, oraFine: 12, luogo: "Via Mazzini", mapsUrl: "https://www.google.com/maps/search/?api=1&query=Via+Mazzini,+Galluccio+CE" }
+      ],
+      categorieBooking: [
+        {
+          id: "pecora", nome: "Formaggi di Pecora",
+          prodotti: [
+            { nome: "Pecorino fresco senza sale", nota: "Latte di pecora e caglio" },
+            { nome: "Pecorino primo sale", nota: "Fresco con sale" },
+            { nome: "Pecorino scamosciato", nota: "Pasta morbida ed elastica" },
+            { nome: "Pecorino stagionato (90–360 gg)", nota: "Indica nelle note la stagionatura" },
+            { nome: "Formaggio maturo al timo", nota: "Tipico di Teano, Galluccio e Roccamonfina" },
+            { nome: "Ricotta di pecora fresca", nota: "Morbida e dolce" },
+            { nome: "Marzellina (ricotta stagionata)", nota: "Naturale, timo o peperoncino" },
+            { nome: "Pecorino al peperoncino", nota: "Aromatizzato" },
+            { nome: "Pecorino al pepe nero intero", nota: "Aromatizzato" },
+            { nome: "Pecorino al finocchietto", nota: "Aromatizzato" },
+            { nome: "Pecorino alla rucola", nota: "Aromatizzato" },
+            { nome: "Pecorino alle noci", nota: "Aromatizzato" },
+            { nome: "Pecorino al pistacchio", nota: "Aromatizzato" },
+            { nome: "Pecorino al tartufo", nota: "Presente saltuariamente secondo stagione" }
+          ]
+        },
+        {
+          id: "bovino", nome: "Latte Bovino",
+          prodotti: [
+            { nome: "Scamorze / Scamorzine fresche", nota: "Latte di mucca, caglio e sale" },
+            { nome: "Caciocavallo fresco (ca. 7 gg)", nota: "Dolce, ottimo anche alla piastra" },
+            { nome: "Caciocavallo semistagionato (30–60 gg)", nota: "Equilibrato e pastoso" },
+            { nome: "Caciocavallo stagionato (180+ gg)", nota: "Sapore pieno e persistente" }
+          ]
+        },
+        {
+          id: "salumi", nome: "Salumi Artigianali",
+          notaProduttore: "Salumi selezionati esclusivamente dal Salumificio Antonucci di Alife (CE).",
+          linkCatalogo: "https://www.salumificioantonucci.it/?page_id=3363",
+          testoLinkCatalogo: "Guarda la pagina salumi del Salumificio Antonucci ↗",
+          prodotti: [
+            { nome: "Soppressata stagionata", nota: "Salumificio Antonucci · Alife" },
+            { nome: "Salsiccia stagionata (dolce o piccante)", nota: "Specifica gusto nelle note" },
+            { nome: "Salame tipo Napoli / Paesano", nota: "Salumificio Antonucci · Alife" },
+            { nome: "Capocollo stagionato", nota: "Taglio intero o fetta" },
+            { nome: "Pancetta tesa o arrotolata", nota: "Dolce o piccante" },
+            { nome: "Guanciale stagionato", nota: "Per tagliere o cucina" },
+            { nome: "Filone / Lonzardo stagionato", nota: "Salumificio Antonucci · Alife" },
+            { nome: "Altro salume Antonucci (indica nelle note)", nota: "Vedi catalogo ufficiale" }
+          ]
+        }
+      ],
+      prodottiBanco: [
+        "Pecorino fresco senza sale",
+        "Pecorino primo sale",
+        "Pecorino scamosciato",
+        "Pecorino stagionato (90–360 gg)",
+        "Formaggio maturo al timo",
+        "Pecorino aromatizzato (peperoncino/pepe/finocchietto/rucola/noci/pistacchio/tartufo)",
+        "Ricotta di pecora fresca",
+        "Marzellina (ricotta stagionata)",
+        "Scamorze / Scamorzine fresche",
+        "Caciocavallo (fresco, semistagionato o stagionato)",
+        "Salumi Salumificio Antonucci (Alife)"
+      ],
+      filtriRicette: ["Tutte", "Pecorino Fresco", "Scamosciato", "Stagionato & Timo", "Ricotta & Marzellina", "Caciocavallo & Scamorza", "Salumi"],
+      ricette: [
+        { id: "crostini-senza-sale", titolo: "Crostini caldi con Pecorino Fresco Senza Sale, miele di castagno e noci", filtro: "Pecorino Fresco", prodotto: "Pecorino fresco senza sale", tempo: "10 min", porzioni: "4 persone", autore: "", recensioni: [], anteprima: "Pane tostato, fette morbide di pecorino dolce, miele di castagno e gherigli di noce.", ingredienti: ["200 g di Pecorino fresco senza sale", "8 fette di pane casereccio", "2 cucchiai di miele di castagno", "8–10 gherigli di noce spezzettati", "Timo fresco (facoltativo)"], passaggi: ["Tosta le fette di pane per 3–4 minuti fino a doratura.", "Appoggia il pecorino a fette di mezzo centimetro sul pane caldo.", "Completa con noci spezzate e un filo di miele di castagno."], consiglio: "Il pecorino senza sale va servito tiepido, non stracotto: il calore del pane basta a esaltarne la dolcezza di latte." },
+        { id: "torta-ricotta-primosale", titolo: "Torta salata campagnola con Ricotta di Pecora Fresca, spinaci e Primo Sale", filtro: "Ricotta & Marzellina", prodotto: "Ricotta di pecora fresca e Pecorino primo sale", tempo: "45 min", porzioni: "6 fette", autore: "", recensioni: [], anteprima: "Ripieno morbido e asciutto di ricotta di pecora, verdure di campo e cubetti di primo sale.", ingredienti: ["350 g di Ricotta di pecora fresca", "150 g di Pecorino primo sale a cubetti", "400 g di spinaci o biete strizzati", "1 rotolo di pasta brisée", "2 uova, pepe nero, poco sale"], passaggi: ["Ripassa gli spinaci strizzati con un filo d'olio e lasciali intiepidire.", "Lavora la ricotta con uova, pepe, spinaci e cubetti di primo sale.", "Cuoci in forno statico a 180 °C per 30–35 minuti."], consiglio: "Scola la ricotta di pecora in un colino per mezz'ora prima di usarla: il ripieno resterà soffice senza bagnare il fondo." },
+        { id: "mezze-maniche-scamosciato", titolo: "Mezze maniche cremosissime con Pecorino Scamosciato e pepe nero", filtro: "Scamosciato", prodotto: "Pecorino scamosciato", tempo: "20 min", porzioni: "4 persone", autore: "", recensioni: [], anteprima: "La pasta elastica dello scamosciato si scioglie a fuoco spento creando una crema dolce e vellutata.", ingredienti: ["360 g di mezze maniche o rigatoni", "180 g di Pecorino scamosciato a cubetti piccoli", "Pepe nero macinato al momento q.b."], passaggi: ["Cuoci la pasta conservando una tazza d'acqua di cottura.", "Scola in padella a fuoco spento con metà acqua tenuta da parte.", "Unisci lo scamosciato poco alla volta mescolando fino a ottenere una crema liscia e completa con pepe."], consiglio: "Grazie alla pasta tenera ed elastica, lo scamosciato fonde con facilità e regala un gusto più dolce dello stagionato." },
+        { id: "cacio-pepe-stagionato", titolo: "Spaghetti cacio e pepe di casa con Pecorino Stagionato (90–360 giorni)", filtro: "Stagionato & Timo", prodotto: "Pecorino stagionato (90–360 giorni)", tempo: "20 min", porzioni: "4 persone", autore: "", recensioni: [], anteprima: "Il grande classico di casa: crema preparata a parte con acqua tiepida e pepe tostato.", ingredienti: ["360 g di spaghetti o tonnarelli", "180 g di Pecorino stagionato grattugiato fine", "1 cucchiaio raso di pepe nero pestato"], passaggi: ["Tosta il pepe in padella e sfuma con un mestolo d'acqua di cottura.", "Mescola in ciotola il pecorino con acqua tiepida (non bollente) fino a ottenere una crema densa.", "Scola la pasta fuori dal fuoco, attendi 30 secondi e incorpora la crema."], consiglio: "Per un gusto deciso scegli lo stagionato oltre i 240 giorni; per una cacio e pepe più rotonda quello intorno ai 90–120 giorni." },
+        { id: "insalata-pere-timo", titolo: "Insalata tiepida di pere, noci e scaglie di Formaggio Maturo al Timo", filtro: "Stagionato & Timo", prodotto: "Formaggio maturo di pecora al timo", tempo: "15 min", porzioni: "4 persone", autore: "", recensioni: [], anteprima: "Antipasto o secondo profumato con la specialità al timo di Teano, Galluccio e Roccamonfina.", ingredienti: ["160 g di Formaggio maturo di pecora al timo", "2 pere sode a spicchi sottili", "120 g di misticanza", "40 g di noci sgusciate", "Olio extravergine e poco limone"], passaggi: ["Disponi la misticanza su un piatto largo.", "Scotta gli spicchi di pera per 1 minuto in padella ben calda.", "Completa con noci, scaglie di formaggio al timo e un filo d'olio."], consiglio: "L'aroma naturale del timo è già protagonista: usa pochissimo limone per non coprire le note erbacee." },
+        { id: "paccheri-marzellina", titolo: "Paccheri al pomodoro rustico con Marzellina grattugiata", filtro: "Ricotta & Marzellina", prodotto: "Ricotta di pecora stagionata Marzellina", tempo: "25 min", porzioni: "4 persone", autore: "", recensioni: [], anteprima: "Sugo semplice di pomodoro e basilico completato fuori dal fuoco con riccioli di marzellina.", ingredienti: ["360 g di paccheri o rigatoni", "120 g di Marzellina (naturale, timo o peperoncino)", "500 ml di passata rustica di pomodoro", "1 spicchio d'aglio, olio extravergine, basilico"], passaggi: ["Cuoci il pomodoro per 15 minuti con olio, aglio (da togliere) e basilico.", "Scola i paccheri al dente e falli insaporire un minuto in padella.", "Fuori dal fuoco aggiungi abbondante marzellina grattugiata larga."], consiglio: "Provala anche nella versione aromatizzata al peperoncino per dare subito sprint a un sugo semplice." },
+        { id: "caciocavallo-piastra", titolo: "Caciocavallo fresco alla piastra con erbe aromatiche e pane casereccio", filtro: "Caciocavallo & Scamorza", prodotto: "Caciocavallo fresco (circa 7 giorni)", tempo: "10 min", porzioni: "4 persone", autore: "", recensioni: [], anteprima: "Crosta dorata fuori e cuore morbido e filante dentro, pronto in dieci minuti.", ingredienti: ["350 g di Caciocavallo fresco (circa 7 giorni)", "4 fette di pane casereccio", "Origano secco o timo fresco"], passaggi: ["Taglia il caciocavallo a fette spesse almeno 1,5 cm.", "Scalda bene una piastra o padella pesante senza grassi.", "Cuoci 45–60 secondi per lato e servi subito sul pane caldo con origano."], consiglio: "Il taglio spesso almeno un dito è il trucco per non far sciogliere la fetta prima che faccia crosticina." },
+        { id: "scamorzine-forno", titolo: "Scamorzine fresche al forno in coccio con pomodorini e origano", filtro: "Caciocavallo & Scamorza", prodotto: "Scamorze e scamorzine fresche", tempo: "20 min", porzioni: "4 persone", autore: "", recensioni: [], anteprima: "Piatto caldo da fare in venti minuti, ideale con pane abbrustolito.", ingredienti: ["4 Scamorzine fresche", "200 g di pomodorini a metà", "Origano, olio extravergine, sale", "Pane tostato"], passaggi: ["Metti i pomodorini conditi sul fondo di 4 coccetti.", "Incidi a croce la cima delle scamorzine e appoggiale sopra.", "Inforna a 200 °C per 10–12 minuti finché filano."], consiglio: "Le scamorzine fresche mantengono in forno tutta la dolcezza del latte vaccino senza rilasciare acqua." },
+        { id: "rigatoni-zucchine-caciocavallo", titolo: "Rigatoni con zucchine e crema di Caciocavallo stagionato (180 giorni)", filtro: "Caciocavallo & Scamorza", prodotto: "Caciocavallo stagionato (180+ giorni)", tempo: "25 min", porzioni: "4 persone", autore: "", recensioni: [], anteprima: "Zucchine dorate legate a fuoco spento con la sapidità piena del caciocavallo oltre 6 mesi.", ingredienti: ["360 g di rigatoni", "130 g di Caciocavallo stagionato (180+ gg) grattugiato fine", "3 zucchine medie a rondelle", "Aglio, olio extravergine, basilico, pepe"], passaggi: ["Rosola le zucchine con olio e aglio (poi eliminalo) finché sono dorate.", "Scola i rigatoni con poca acqua di cottura.", "Spegni il fuoco e incorpora il caciocavallo stagionato e il basilico."], consiglio: "Il caciocavallo da 180 giorni e oltre lega la pasta con le verdure dolci senza bisogno di panna né burro." },
+        { id: "tagliere-rustico-mercato", titolo: "Il tagliere rustico del mercato: salumi stagionati e pecorini aromatizzati", filtro: "Salumi", prodotto: "Salumi Salumificio Antonucci (Alife) e Pecorini", tempo: "15 min", porzioni: "4–6 persone", autore: "", recensioni: [], anteprima: "L'ordine giusto dal gusto più delicato a quello più deciso per valorizzare ogni fetta.", ingredienti: ["2–3 salumi del Salumificio Antonucci di Alife (soppressata, salsiccia, salame tipo Napoli o capocollo)", "2 pecorini aromatizzati (noci, finocchietto, pepe nero o rucola)", "1 spicchio di formaggio maturo al timo", "Miele di castagno, olive e pane casereccio"], passaggi: ["Togli salumi e formaggi dal frigo 25–30 minuti prima di servirli.", "Affetta i salumi (diagonale per la salsiccia, sottile per capocollo, filone e soppressata).", "Disponi i formaggi dal più dolce al più intenso."], consiglio: "Inizia da capocollo, filone, finocchietto o noci, passa al timo e alla soppressata Antonucci e lascia per ultimi peperoncino o tartufo." }
+      ]
+    };
+
+    (function initAllInOne() {
+      const MESI = ["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"];
+
+      // --- 1. Navigazione pagine ---
+      const navList = document.getElementById("nav-list");
+      const menuToggle = document.getElementById("menu-toggle");
+      const validPages = ["home","prodotti","pecora","bovino","salumi","territori","ricette","mercati","prenota"];
+
+      function showPage(pageId) {
+        if (validPages.indexOf(pageId) === -1) pageId = "home";
+        document.querySelectorAll(".page-view").forEach(function (sec) {
+          sec.classList.toggle("is-active", sec.id === "page-" + pageId);
+        });
+        document.querySelectorAll(".nav-btn").forEach(function (btn) {
+          const p = btn.getAttribute("data-page");
+          const isChild = (p === "prodotti" && ["prodotti","pecora","bovino","salumi"].indexOf(pageId) !== -1);
+          btn.classList.toggle("is-active", p === pageId || isChild);
+        });
+        navList.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        window.scrollTo(0, 0);
+      }
+
+      document.body.addEventListener("click", function (e) {
+        const trigger = e.target.closest("[data-page]");
+        if (trigger) {
+          e.preventDefault();
+          showPage(trigger.getAttribute("data-page"));
+        }
+      });
+
+      menuToggle.addEventListener("click", function () {
+        const open = navList.classList.toggle("is-open");
+        menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+
+      // --- 2. Catalogo prodotti ---
+      const CATALOG = {
+        pecora: [
+          { nome: "Pecorino Fresco Senza Sale", foto: "Forma bianca aperta a metà, pasta morbida e umida.", badges: ["Latte intero di pecora pastorizzato", "Fresco", "Intensità: Delicato"], ing: "Latte intero di pecora pastorizzato, caglio (senza sale).", desc: "Pasta bianchissima, tenera e leggermente umida. Profumo pulito di latte caldo e gusto dolce privo di sapidità.", cons: "In carta per formaggi sul ripiano più fresco del frigo per 3–4 giorni; togliere 15 minuti prima del taglio.", abb: "Pane casereccio tiepido, miele di castagno, noci fresche.", ric: "Crostini caldi con Pecorino Fresco Senza Sale, miele e noci" },
+          { nome: "Pecorino Primo Sale", foto: "Forma rigata dalla fuscella con due fette spesse.", badges: ["Latte intero di pecora pastorizzato", "Fresco (primi giorni)", "Intensità: Delicato"], ing: "Latte intero di pecora pastorizzato, caglio, sale.", desc: "Pasta candida, compatta ma cedevole al taglio; la salatura leggera sostiene la dolcezza naturale del latte ovino.", cons: "In carta alimentare nel ripiano centrale del frigo; gustare entro 5–6 giorni.", abb: "Olive nere, pomodori di stagione con olio nuovo, fave fresche.", ric: "Torta salata campagnola con Ricotta Fresca e Primo Sale" },
+          { nome: "Pecorino Scamosciato", foto: "Spicchio con crosta giallo paglierino chiaro e pasta elastica.", badges: ["Latte intero di pecora pastorizzato", "Stagionatura intermedia", "Intensità: Equilibrato"], ing: "Latte intero di pecora pastorizzato, caglio, sale.", desc: "Ponte tra fresco e stagionato: pasta elastica e fondente al tatto, sapore rotondo, burroso e mai pungente.", cons: "Avvolto in carta traspirante (mai pellicola); 20–30 minuti a temperatura ambiente prima di servire.", abb: "Pere mature, confettura di fichi, capocollo o prosciutto crudo.", ric: "Mezze maniche cremosissime con Pecorino Scamosciato" },
+          { nome: "Pecorino Stagionato (90 – 360 giorni)", foto: "Spicchi a diversa maturazione con scaglie spezzate a coltello.", badges: ["Latte intero di pecora pastorizzato", "Da 90 a 360 giorni", "Intensità: Deciso"], ing: "Latte intero di pecora pastorizzato, caglio, sale.", desc: "Intorno ai 90–120 giorni è sodo e pastoso; verso i 240–360 giorni diventa granuloso, friabile, sapido e ricco di profumi.", cons: "Carta da formaggi o panno di cotone nel cassetto verdure; ambientare 30–40 minuti prima del taglio.", abb: "Miele di castagno, noci, salumi stagionati Antonucci.", ric: "Spaghetti cacio e pepe di casa con Pecorino Stagionato" },
+          { nome: "Formaggio Maturo di Pecora al Timo", foto: "Forma matura al timo (vari formati e pezzature) aperta a metà.", badges: ["Latte intero di pecora pastorizzato", "Maturo (Teano · Galluccio · Roccamonfina)", "Intensità: Equilibrato / Deciso"], ing: "Latte intero di pecora pastorizzato, caglio, sale, timo.", desc: "Specialità tipica delle zone di Teano, Galluccio e Roccamonfina in vari formati e pezzature. Pasta soda con profumo balsamico naturale di timo.", cons: "Carta traspirante nel ripiano meno freddo; fuori dal frigo 30 minuti prima del servizio.", abb: "Pere, noci, miele millefiori, pane integrale.", ric: "Insalata tiepida di pere, noci e scaglie di Formaggio al Timo" },
+          { nome: "Pecorini Aromatizzati Artigianali", foto: "Spicchi affiancati con peperoncino, pepe, finocchietto, rucola, noci, pistacchio e tartufo.", badges: ["Latte intero di pecora pastorizzato", "Semistagionato / Maturo", "Intensità: Equilibrata / Decisa"], ing: "Latte intero di pecora pastorizzato, caglio, sale e aromi naturali (peperoncino, pepe nero intero, finocchietto, rucola, noci, pistacchio; tartufo secondo stagione).", desc: "Sette caratteri diversi: dal calore del peperoncino e pepe nero intero alla freschezza di rucola e finocchietto, alla dolcezza di noci e pistacchio, fino al tartufo presente saltuariamente.", cons: "Avvolgere ogni gusto separatamente nella propria carta per preservare i profumi.", abb: "Pane poco salato, grissini, salumi del tagliere.", ric: "Il tagliere rustico del mercato" },
+          { nome: "Ricotta di Pecora Fresca", foto: "Ricotta fresca sformata su ceramica chiara con grana cremosa.", badges: ["Siero di latte di pecora", "Freschissima", "Intensità: Delicato"], ing: "Siero e latte intero di pecora pastorizzato.", desc: "Morbida, soffice e naturalmente dolce, dalla grana fine e leggera, adatta sia a tavola sia ai ripieni e ai dolci di casa.", cons: "Ben coperta nella parte più fredda del frigo; consumare entro 2–3 giorni.", abb: "Miele di castagno, scorza di limone o pane tostato ed erbe.", ric: "Torta salata campagnola con Ricotta di Pecora Fresca" },
+          { nome: "Ricotta di Pecora Stagionata \"Marzellina\"", foto: "Marzellina dalla forma allungata con versione al timo e al peperoncino.", badges: ["Ricotta di pecora", "Stagionata (naturale, timo o peperoncino)", "Intensità: Equilibrato / Deciso"], ing: "Siero e latte di pecora, sale; varianti con timo o peperoncino.", desc: "Caratteristica forma allungata e pasta asciutta e compatta, pronta da grattugiare o tagliare a lamelle al naturale, al timo o al peperoncino.", cons: "In carta alimentare o panno asciutto in frigo; si mantiene bene per settimane.", abb: "Paste al pomodoro rustico, verdure al forno, bruschette.", ric: "Paccheri al pomodoro rustico con Marzellina grattugiata" }
+        ],
+        bovino: [
+          { nome: "Scamorze e Scamorzine Fresche", foto: "Due scamorzine fresche e una tagliata a metà.", badges: ["Latte di mucca", "Fresca", "Intensità: Delicato"], ing: "Latte di mucca, caglio, sale.", desc: "Pasta filata candida, lucida ed elastica; tenera a crudo e filante al forno senza rilasciare acqua eccessiva.", cons: "Ben chiusa nella parte alta del frigo entro 4–5 giorni.", abb: "Capocollo, verdure grigliate, pomodorini e origano.", ric: "Scamorzine fresche al forno in coccio con pomodorini" },
+          { nome: "Caciocavallo Fresco (circa 7 giorni)", foto: "Caciocavallo chiaro con fette spesse pronte per la piastra.", badges: ["Latte di mucca", "Fresco (ca. 7 giorni)", "Intensità: Delicato"], ing: "Latte di mucca, caglio, sale.", desc: "Crosta sottile avorio chiaro e pasta bianca morbida. Dolce a crudo, eccezionale passato velocemente su piastra rovente.", cons: "Carta per formaggi nel cassetto meno freddo del frigo.", abb: "Pane casereccio abbrustolito, funghi, soppressata.", ric: "Caciocavallo fresco alla piastra con erbe aromatiche" },
+          { nome: "Caciocavallo Semistagionato (30 – 60 giorni)", foto: "Forma con spago e sezione centrale giallo crema uniforme.", badges: ["Latte di mucca", "30 – 60 giorni", "Intensità: Equilibrato"], ing: "Latte di mucca, caglio, sale.", desc: "Crosta dorata e pasta pastosa color paglierino chiaro, con note di burro fuso e sapidità equilibrata.", cons: "Carta traspirante in frigo; 30 minuti fuori prima del taglio.", abb: "Salsiccia stagionata, olive infornate, confettura di pere.", ric: "Ideale su crostoni caldi e torte salate rustiche" },
+          { nome: "Caciocavallo Stagionato (180 giorni e oltre)", foto: "Forma ambrata aperta a metà con pasta paglierina intensa.", badges: ["Latte di mucca", "180 giorni e oltre", "Intensità: Deciso"], ing: "Latte di mucca, caglio, sale.", desc: "Crosta spessa ambrata e pasta leggermente scagliosa dai profumi di nocciola e fieno, con finale pieno e lievemente piccante.", cons: "Telo di cotone o carta da formaggi in frigo; ambientare almeno 40 minuti.", abb: "Miele di castagno, noci, fichi secchi, soppressata.", ric: "Rigatoni con zucchine e crema di Caciocavallo stagionato" }
+        ],
+        salumi: [
+          { nome: "Soppressata Stagionata (Salumificio Antonucci)", foto: "Soppressata schiacciata affettata sottile su legno.", badges: ["Carne suina italiana", "Stagionatura ca. 45 giorni", "Intensità: Deciso"], ing: "Carne magra di prosciutto e cubetti di lardo tagliati a mano.", desc: "Ricetta tradizionale matesina del Salumificio Antonucci di Alife: fetta soda con mosaico netto tra magro e grasso dolce.", cons: "Carta alimentare o panno nella parte bassa del frigo; 15 minuti fuori prima di affettare.", abb: "Formaggio maturo al timo, caciocavallo stagionato, pane caldo.", ric: "Il tagliere rustico del mercato" },
+          { nome: "Salsiccia Stagionata dolce o piccante (Antonucci)", foto: "Salsiccia stagionata con fette tagliate in diagonale.", badges: ["Carne suina selezionata", "Stagionatura naturale", "Intensità: Equilibrato / Deciso"], ing: "Carne suina a grana media e spezie tradizionali (dolce o piccante).", desc: "Asciugatura lenta che lascia la fetta compatta ma morbida al morso, dal profumo pulito.", cons: "Intera in luogo fresco e asciutto; dopo il taglio in frigo protetta con carta da forno.", abb: "Pecorino scamosciato, caciocavallo semistagionato, olive nere.", ric: "Il tagliere rustico del mercato" },
+          { nome: "Salame Tipo Napoli e Salame Paesano (Antonucci)", foto: "Salame legato a mano in budello naturale con fette accanto.", badges: ["Carne suina selezionata", "Budello naturale", "Intensità: Equilibrato"], ing: "Carne suina, pepe nero in grani (tipo Napoli) e spezie.", desc: "Il tipo Napoli offre macina netta e pepe nero in grani; il paesano una grana rustica equilibrata e dolce.", cons: "Carta alimentare nella zona meno fredda del frigorifero.", abb: "Pecorino primo sale, scamorzine fresche, pane casereccio.", ric: "Il tagliere rustico del mercato" },
+          { nome: "Capocollo Stagionato (Salumificio Antonucci)", foto: "Trancio marezzato con fette tagliate sottili.", badges: ["Taglio intero di suino", "Stagionatura naturale", "Intensità: Equilibrato"], ing: "Taglio superiore del collo di suino, sale e spezie.", desc: "Alterna parte magra soda a sottili venature di grasso che mantengono la fetta tenera e profumata.", cons: "Proteggere il taglio con carta alimentare in frigo.", abb: "Scamorza fresca, pecorino primo sale, fichi di stagione.", ric: "Il tagliere rustico del mercato" },
+          { nome: "Pancetta e Guanciale Stagionati (Antonucci)", foto: "Pezzo stagionato pepato con sezione rosata e compatta.", badges: ["Carne suina", "Stagionatura naturale", "Intensità: Deciso"], ing: "Pancetta tesa/arrotolata (dolce o piccante) o guanciale stagionato.", desc: "Pancetta morbida e stratificata per pane caldo; guanciale tenace e aromatico ideale per rosolature in padella.", cons: "Carta da forno o panno asciutto in frigorifero.", abb: "Pecorino stagionato 90–360 gg, marzellina grattugiata.", ric: "Paste tradizionali con pecorino stagionato" },
+          { nome: "Filone e Lonzardo Stagionati (Antonucci)", foto: "Fette sottili color rosso rubino uniforme.", badges: ["Lombo di suino magro", "Stagionatura fino a 90 gg", "Intensità: Delicato / Equilibrato"], ing: "Lombo intero di suino in budello naturale.", desc: "Salumi magri e leggeri (il filone stagiona circa 90 giorni) dal taglio compatto e gusto pulito poco invadente.", cons: "Avvolgere con cura nella carta traspirante per non farlo asciugare troppo.", abb: "Scamorzine fresche, pecorino alle noci o al finocchietto.", ric: "Il tagliere rustico del mercato" }
+        ]
+      };
+
+      Object.keys(CATALOG).forEach(function (k) {
+        const container = document.getElementById("list-" + k);
+        CATALOG[k].forEach(function (item) {
+          const el = document.createElement("article");
+          el.className = "prod-card";
+          el.innerHTML =
+            '<div class="photo-slot"><strong>[Foto Reale Prodotto]</strong>' + item.foto + "</div>" +
+            "<div>" +
+              '<div class="prod-status">Al banco secondo stagione · Prenotabile per il prossimo mercato</div>' +
+              '<h3 class="h3">' + item.nome + "</h3>" +
+              '<div class="badges">' + item.badges.map(b => '<span class="badge">' + b + "</span>").join("") + "</div>" +
+              '<p class="prod-line"><strong>Ingredienti:</strong> ' + item.ing + "</p>" +
+              '<p class="prod-line">' + item.desc + "</p>" +
+              '<p class="prod-line"><strong>Come conservarlo:</strong> ' + item.cons + "</p>" +
+              '<p class="prod-line"><strong>Abbinamenti:</strong> ' + item.abb + "</p>" +
+              '<p class="prod-line"><strong>In cucina:</strong> ' + item.ric + "</p>" +
+              '<div class="btn-row" style="margin-top:10px;"><button class="btn btn-primary" data-page="prenota" type="button">Prenota per il prossimo mercato</button></div>' +
+            "</div>";
+          container.appendChild(el);
+        });
+      });
+
+      // --- 3. Widget Prossimo Mercato (Home + I 4 Mercati) ---
+      function getNextMarketInfo() {
+        const now = new Date();
+        const dow = now.getDay();
+        const hr = now.getHours() + now.getMinutes() / 60;
+        const todayM = CONFIG.mercati.find(m => m.dow === dow);
+        let chosen = CONFIG.mercati[0];
+        let minDiff = 99;
+        let isToday = false;
+        let note = "";
+
+        if (todayM && hr < todayM.oraFine) {
+          chosen = todayM;
+          minDiff = 0;
+          isToday = true;
+        } else {
+          if (todayM && hr >= todayM.oraFine) {
+            note = "Il mercato di oggi a " + todayM.comune + " si è concluso alle 12:00.";
+          }
+          CONFIG.mercati.forEach(function (m) {
+            let d = (m.dow - dow + 7) % 7;
+            if (d === 0) d = 7;
+            if (d < minDiff) { minDiff = d; chosen = m; }
+          });
+        }
+        const target = new Date(now);
+        target.setDate(now.getDate() + minDiff);
+        const fDate = target.getDate() + " " + MESI[target.getMonth()];
+        return { chosen: chosen, minDiff: minDiff, isToday: isToday, hr: hr, fDate: fDate, note: note };
+      }
+
+      function renderNextMarket(targetId) {
+        const root = document.getElementById(targetId);
+        const info = getNextMarketInfo();
+        const m = info.chosen;
+        const badgeText = info.isToday ? ("Oggi siamo al mercato di " + m.comune + "!") : "Prossimo appuntamento";
+        const dateText = info.isToday
+          ? ((info.hr >= m.oraInizio ? "Banco aperto adesso · " : "Stamattina dalle 08:00 · ") + m.nomeGiorno + " " + info.fDate)
+          : ((info.minDiff === 1 ? "Domani · " : "Tra " + info.minDiff + " giorni · ") + m.nomeGiorno + " " + info.fDate);
+        const titleText = info.isToday ? (m.comune + " (" + m.prov + ")") : (m.nomeGiorno + " a " + m.comune + " (" + m.prov + ")");
+        const subText = info.isToday
+          ? "Passa al banco in piazza oppure scrivici su WhatsApp per trovare la tua busta pronta."
+          : (info.note || "Prenota su WhatsApp e ritira direttamente al banco senza attese.");
+        const waMsg = "Ciao! Vorrei prenotare alcuni prodotti per il mercato di " + m.nomeGiorno + " (" + info.fDate + ") a " + m.comune + " (" + m.luogo + "). Ecco cosa vorrei:";
+        const waHref = "https://wa.me/" + CONFIG.whatsappPrimario + "?text=" + encodeURIComponent(waMsg);
+
+        root.innerHTML =
+          '<div class="pm-card">' +
+            '<div class="pm-top">' +
+              '<span class="pm-badge' + (info.isToday ? ' is-today' : '') + '"><span class="pm-dot"></span><span>' + badgeText + '</span></span>' +
+              '<span class="pm-date">' + dateText + '</span>' +
+            '</div>' +
+            '<div class="pm-main">' +
+              '<div style="flex:1 1 260px;">' +
+                '<h3 class="pm-title">' + titleText + '</h3>' +
+                '<div class="pm-meta"><span><strong>Orario:</strong> ' + m.orario + '</span><span><strong>Dove:</strong> ' + m.luogo + ', ' + m.comune + '</span></div>' +
+                '<p class="pm-note">' + subText + '</p>' +
+              '</div>' +
+              '<div class="pm-actions">' +
+                '<a class="btn btn-primary" href="' + m.mapsUrl + '" target="_blank" rel="noopener noreferrer">Apri su Google Maps</a>' +
+                '<a class="btn btn-secondary" href="' + waHref + '" target="_blank" rel="noopener noreferrer">Prenota su WhatsApp</a>' +
+              '</div>' +
+            '</div>' +
+            '<div class="pm-strip">' +
+              CONFIG.mercati.map(function (mk) {
+                return '<a class="pm-pill' + (mk.id === m.id ? ' is-active' : '') + '" href="' + mk.mapsUrl + '" target="_blank" rel="noopener noreferrer">' +
+                  '<span class="pm-pill-day">' + mk.breve + ' · 08–12</span>' +
+                  '<span class="pm-pill-city">' + mk.comune + '</span>' +
+                '</a>';
+              }).join("") +
+            '</div>' +
+          '</div>';
+      }
+
+      renderNextMarket("pm-home");
+      renderNextMarket("pm-mercati");
+
+      // --- 4. Widget Ricettario + Proponi Ricetta + Votazioni ---
+      (function initRecipes() {
+        const root = document.getElementById("rc-root");
+        const STAR_LABELS = ["", "1/5 · Da rivedere", "2/5 · Discreta", "3/5 · Buona", "4/5 · Molto buona", "5/5 · Ottima!"];
+        let activeFilter = "Tutte";
+        let mode = "grid"; // "grid" | "detail" | "suggest"
+        let openId = null;
+
+        function esc(str) {
+          return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        }
+
+        function avgRating(r) {
+          if (!r.recensioni || r.recensioni.length === 0) return null;
+          const sum = r.recensioni.reduce((acc, x) => acc + (Number(x.stelle) || 5), 0);
+          return (sum / r.recensioni.length).toFixed(1).replace(".", ",");
+        }
+
+        function render() {
+          if (mode === "suggest") {
+            root.innerHTML =
+              '<div class="rc-detail is-visible">' +
+                '<div class="rc-top">' +
+                  '<button type="button" class="wa-copy-btn" id="sg-back">← Tutte le ricette</button>' +
+                  '<span style="font-size:12.5px; color:var(--muted);">Le migliori ricette dei clienti vengono pubblicate sul sito</span>' +
+                "</div>" +
+                '<h2 class="h2">Proponi la tua ricetta del banco</h2>' +
+                '<p style="font-size:14px; color:var(--muted); margin-bottom:12px;">Raccontaci come cucini i nostri formaggi o salumi: Rosa leggerà la proposta e le più adatte saranno pubblicate qui con il tuo nome.</p>' +
+                '<div class="wa-two-col" style="margin-bottom:10px;">' +
+                  '<div><label class="wa-step-label" style="margin-bottom:4px;" for="sg-name">Il tuo nome *</label><input id="sg-name" class="wa-input" type="text" placeholder="Es. Maria" /></div>' +
+                  '<div><label class="wa-step-label" style="margin-bottom:4px;" for="sg-market">Il tuo mercato (facoltativo)</label><select id="sg-market" class="wa-input"><option value="">Seleziona...</option>' +
+                    CONFIG.mercati.map(m => '<option value="' + esc(m.comune + " (" + m.nomeGiorno + ")") + '">' + esc(m.comune + " (" + m.nomeGiorno + ")") + "</option>").join("") +
+                  "</select></div>" +
+                "</div>" +
+                '<div class="wa-two-col" style="margin-bottom:10px;">' +
+                  '<div><label class="wa-step-label" style="margin-bottom:4px;" for="sg-prod">Prodotto del banco usato *</label><select id="sg-prod" class="wa-input">' +
+                    CONFIG.prodottiBanco.map(p => '<option value="' + esc(p) + '">' + esc(p) + "</option>").join("") +
+                  "</select></div>" +
+                  '<div><label class="wa-step-label" style="margin-bottom:4px;" for="sg-title">Titolo della ricetta *</label><input id="sg-title" class="wa-input" type="text" placeholder="Es. Pasta al forno con scamorzine e salame" /></div>' +
+                "</div>" +
+                '<div style="margin-bottom:10px;"><label class="wa-step-label" style="margin-bottom:4px;" for="sg-body">Ingredienti e preparazione in breve *</label><textarea id="sg-body" class="wa-textarea" placeholder="Scrivi gli ingredienti principali e i passaggi semplici..."></textarea></div>' +
+                '<div id="sg-err" class="wa-error"></div>' +
+                '<a id="sg-send" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">Invia ricetta su WhatsApp</a>' +
+                '<p style="font-size:12px; color:var(--muted); margin-top:8px;">Consiglio: una volta aperta la chat WhatsApp puoi allegare subito anche la foto del tuo piatto!</p>' +
+              "</div>";
+
+            const sgName = document.getElementById("sg-name");
+            const sgMarket = document.getElementById("sg-market");
+            const sgProd = document.getElementById("sg-prod");
+            const sgTitle = document.getElementById("sg-title");
+            const sgBody = document.getElementById("sg-body");
+            const sgErr = document.getElementById("sg-err");
+            const sgSend = document.getElementById("sg-send");
+
+            function syncSuggest() {
+              const lines = [
+                "Ciao Rosa! Vorrei proporre una ricetta per il sito Forme di Stagione:",
+                "",
+                "• Nome: " + (sgName.value.trim() || "[Nome]"),
+                sgMarket.value ? "• Mercato: " + sgMarket.value : "",
+                "• Prodotto del banco: " + sgProd.value,
+                "• Titolo ricetta: " + (sgTitle.value.trim() || "[Titolo]"),
+                "• Ricetta:\n" + (sgBody.value.trim() || "[Testo]")
+              ].filter(Boolean);
+              sgSend.href = "https://wa.me/" + CONFIG.whatsappPrimario + "?text=" + encodeURIComponent(lines.join("\n"));
+            }
+
+            [sgName, sgMarket, sgProd, sgTitle, sgBody].forEach(el => el.addEventListener("input", function () {
+              sgErr.classList.remove("is-visible");
+              syncSuggest();
+            }));
+            sgSend.addEventListener("click", function (e) {
+              syncSuggest();
+              if (!sgName.value.trim() || !sgTitle.value.trim() || !sgBody.value.trim()) {
+                e.preventDefault();
+                sgErr.textContent = "Compila il tuo nome, il titolo e il testo della ricetta prima di inviare su WhatsApp.";
+                sgErr.classList.add("is-visible");
+              }
+            });
+            document.getElementById("sg-back").addEventListener("click", function () { mode = "grid"; render(); });
+            syncSuggest();
+            return;
+          }
+
+          if (mode === "detail" && openId) {
+            const r = CONFIG.ricette.find(x => x.id === openId);
+            const waUrl = "https://wa.me/" + CONFIG.whatsappPrimario + "?text=" + encodeURIComponent('Ciao! Ho visto la ricetta "' + r.titolo + '" e vorrei prenotare: ' + r.prodotto + ".");
+            const isSal = r.filtro === "Salumi";
+            const avg = avgRating(r);
+
+            let reviewsHtml = "";
+            if (r.recensioni && r.recensioni.length > 0) {
+              reviewsHtml =
+                '<div class="rc-reviews-box">' +
+                  '<div class="card-meta">Pareri dei clienti (' + avg + " ★ su 5 · " + r.recensioni.length + ")</div>" +
+                  r.recensioni.map(function (rv) {
+                    const st = "★".repeat(rv.stelle || 5) + "☆".repeat(5 - (rv.stelle || 5));
+                    return '<div class="rc-review-item"><strong style="color:#B87B1F;">' + st + "</strong> · <strong>" + esc(rv.autore) + "</strong>" +
+                      (rv.mercato ? " (" + esc(rv.mercato) + ")" : "") + ": " + esc(rv.testo) + "</div>";
+                  }).join("") +
+                "</div>";
+            }
+
+            root.innerHTML =
+              '<div class="rc-detail is-visible">' +
+                '<div class="rc-top">' +
+                  '<button type="button" class="wa-copy-btn" id="rc-back-1">← Tutte le ricette</button>' +
+                  '<span style="font-size:12.5px; color:var(--muted);">' + esc(r.tempo) + " · " + esc(r.porzioni) + "</span>" +
+                "</div>" +
+                '<div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center;">' +
+                  '<span class="rc-badge' + (isSal ? " is-salumi" : "") + '">' + esc(r.prodotto) + "</span>" +
+                  (r.autore ? '<span class="rc-author-badge">Ricetta suggerita da ' + esc(r.autore) + "</span>" : "") +
+                  (avg ? '<span class="rc-rating-pill">★ ' + avg + " / 5</span>" : "") +
+                "</div>" +
+                '<h2 class="h2">' + esc(r.titolo) + "</h2>" +
+                '<div class="rc-detail-cols">' +
+                  '<div class="rc-ing-box"><div class="card-meta">Ingredienti</div><ul style="padding-left:18px; font-size:14px;">' + r.ingredienti.map(i => "<li>" + esc(i) + "</li>").join("") + "</ul></div>" +
+                  '<div><div class="card-meta">Preparazione</div><ol style="padding-left:18px; font-size:14px;">' + r.passaggi.map(s => '<li style="margin-bottom:6px;">' + esc(s) + "</li>").join("") + "</ol></div>" +
+                "</div>" +
+                '<div class="rc-tip"><strong style="color:var(--secondary);">Il consiglio del banco:</strong> ' + esc(r.consiglio) + "</div>" +
+                reviewsHtml +
+                '<div class="rc-rate-box">' +
+                  '<div class="card-meta" style="margin-bottom:4px;">Hai provato questa ricetta? Lascia un voto e un parere</div>' +
+                  '<p style="font-size:13px; color:var(--muted);">Il tuo commento viene inviato su WhatsApp e, dopo verifica, aggiunto tra i pareri del banco.</p>' +
+                  '<div class="rc-stars-row">' +
+                    [1, 2, 3, 4, 5].map(n => '<button type="button" class="rc-star-btn" data-rstar="' + n + '">★</button>').join("") +
+                    '<span id="rv-lbl" style="margin-left:8px; font-size:12.5px; font-weight:700; color:var(--muted);">Scegli da 1 a 5 stelle</span>' +
+                  "</div>" +
+                  '<div class="wa-two-col" style="margin-bottom:8px;">' +
+                    '<div><label class="wa-step-label" style="margin-bottom:4px;" for="rv-name">Il tuo nome *</label><input id="rv-name" class="wa-input" type="text" placeholder="Es. Lucia" /></div>' +
+                    '<div><label class="wa-step-label" style="margin-bottom:4px;" for="rv-comm">Breve parere (facoltativo)</label><input id="rv-comm" class="wa-input" type="text" placeholder="Es. Provata con lo scamosciato, ottima!" /></div>' +
+                  "</div>" +
+                  '<div id="rv-err" class="wa-error"></div>' +
+                  '<a id="rv-send" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">Invia voto e parere su WhatsApp</a>' +
+                "</div>" +
+                '<div class="btn-row">' +
+                  '<a class="btn btn-secondary" href="' + waUrl + '" target="_blank" rel="noopener noreferrer">Prenota "' + esc(r.prodotto) + '" su WhatsApp</a>' +
+                  '<button type="button" class="btn btn-outline" id="rc-back-2">← Torna all\'elenco</button>' +
+                "</div>" +
+              "</div>";
+
+            let chosenStars = 0;
+            const sBtns = root.querySelectorAll("[data-rstar]");
+            const rvLbl = document.getElementById("rv-lbl");
+            const rvName = document.getElementById("rv-name");
+            const rvComm = document.getElementById("rv-comm");
+            const rvErr = document.getElementById("rv-err");
+            const rvSend = document.getElementById("rv-send");
+
+            function syncRev() {
+              const stTxt = chosenStars ? ("★".repeat(chosenStars) + " (" + chosenStars + "/5)") : "[da selezionare]";
+              const lines = [
+                "Ciao! Valutazione ricetta su Forme di Stagione:",
+                "• Ricetta: " + r.titolo,
+                "• Voto: " + stTxt,
+                "• Nome: " + (rvName.value.trim() || "[Nome]")
+              ];
+              if (rvComm.value.trim()) lines.push("• Parere: " + rvComm.value.trim());
+              rvSend.href = "https://wa.me/" + CONFIG.whatsappPrimario + "?text=" + encodeURIComponent(lines.join("\n"));
+            }
+
+            sBtns.forEach(function (b) {
+              b.addEventListener("click", function () {
+                chosenStars = Number(b.getAttribute("data-rstar"));
+                sBtns.forEach(x => x.classList.toggle("is-on", Number(x.getAttribute("data-rstar")) <= chosenStars));
+                rvLbl.textContent = STAR_LABELS[chosenStars];
+                rvErr.classList.remove("is-visible");
+                syncRev();
+              });
+            });
+            [rvName, rvComm].forEach(el => el.addEventListener("input", function () {
+              rvErr.classList.remove("is-visible");
+              syncRev();
+            }));
+            rvSend.addEventListener("click", function (e) {
+              syncRev();
+              if (!chosenStars) {
+                e.preventDefault();
+                rvErr.textContent = "Seleziona prima quante stelle vuoi dare alla ricetta.";
+                rvErr.classList.add("is-visible");
+                return;
+              }
+              if (!rvName.value.trim()) {
+                e.preventDefault();
+                rvErr.textContent = "Inserisci il tuo nome prima di inviare la valutazione su WhatsApp.";
+                rvErr.classList.add("is-visible");
+              }
+            });
+
+            document.getElementById("rc-back-1").addEventListener("click", function () { mode = "grid"; openId = null; render(); });
+            document.getElementById("rc-back-2").addEventListener("click", function () { mode = "grid"; openId = null; render(); });
+            syncRev();
+            return;
+          }
+
+          const list = activeFilter === "Tutte" ? CONFIG.ricette : CONFIG.ricette.filter(r => r.filtro === activeFilter);
+          root.innerHTML =
+            '<div class="rc-bar">' +
+              '<div class="rc-top">' +
+                '<strong style="font-size:13.5px;">Filtra per prodotto del banco:</strong>' +
+                '<div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">' +
+                  '<span style="font-size:12.5px; color:var(--muted);">' + list.length + (list.length === 1 ? " ricetta" : " ricette") + "</span>" +
+                  '<button type="button" class="rc-btn-suggest" id="rc-open-suggest">+ Proponi la tua ricetta</button>' +
+                "</div>" +
+              "</div>" +
+              '<div class="rc-pills">' +
+                CONFIG.filtriRicette.map(f => '<button type="button" class="rc-pill-btn' + (f === activeFilter ? " is-active" : "") + '" data-rf="' + esc(f) + '">' + esc(f) + "</button>").join("") +
+              "</div>" +
+            "</div>" +
+            '<div class="rc-grid">' +
+              list.map(function (r) {
+                const isSal = r.filtro === "Salumi";
+                const avg = avgRating(r);
+                return '<article class="rc-card">' +
+                  "<div>" +
+                    '<div style="display:flex; flex-wrap:wrap; gap:5px; align-items:center;">' +
+                      '<span class="rc-badge' + (isSal ? " is-salumi" : "") + '">' + esc(r.prodotto) + "</span>" +
+                      (r.autore ? '<span class="rc-author-badge">Di ' + esc(r.autore) + "</span>" : "") +
+                      (avg ? '<span class="rc-rating-pill">★ ' + avg + "</span>" : "") +
+                    "</div>" +
+                    '<h3 class="h3">' + esc(r.titolo) + "</h3>" +
+                    '<p style="font-size:12.5px; color:var(--muted); margin-bottom:5px;">' + esc(r.tempo) + " · " + esc(r.porzioni) + "</p>" +
+                    '<p style="font-size:13.5px;">' + esc(r.anteprima) + "</p>" +
+                  "</div>" +
+                  '<button type="button" class="btn btn-outline" style="align-self:flex-start;" data-ro="' + esc(r.id) + '">Vedi ricetta</button>' +
+                "</article>";
+              }).join("") +
+            "</div>";
+
+          document.getElementById("rc-open-suggest").addEventListener("click", function () { mode = "suggest"; render(); });
+          root.querySelectorAll("[data-rf]").forEach(function (b) {
+            b.addEventListener("click", function () { activeFilter = b.getAttribute("data-rf"); render(); });
+          });
+          root.querySelectorAll("[data-ro]").forEach(function (b) {
+            b.addEventListener("click", function () { openId = b.getAttribute("data-ro"); mode = "detail"; render(); });
+          });
+        }
+        render();
+      })();
+
+      // --- 5. Widget Prenota WhatsApp ---
+      (function initBooking() {
+        const root = document.getElementById("wa-root");
+        const nextInfo = getNextMarketInfo();
+        const state = {
+          marketId: nextInfo.chosen.id,
+          tabId: CONFIG.categorieBooking[0].id,
+          selected: []
+        };
+
+        root.innerHTML =
+          '<div class="wa-card">' +
+            '<div class="wa-step">' +
+              '<div class="wa-step-label"><span class="wa-num">1</span><span>In quale mercato passi a ritirare? (08:00 – 12:00)</span></div>' +
+              '<div id="wa-m-grid" class="wa-market-grid"></div>' +
+            "</div>" +
+            '<div class="wa-step">' +
+              '<div class="wa-step-label"><span class="wa-num">2</span><span>Scegli i prodotti da riservare</span></div>' +
+              '<div id="wa-tabs" class="wa-tabs"></div>' +
+              '<div id="wa-cat-banner" class="wa-cat-banner" style="display:none;"></div>' +
+              '<div id="wa-p-grid" class="wa-prod-grid"></div>' +
+              '<div class="wa-sel-box"><span id="wa-sel-sum">Nessun prodotto selezionato.</span><div id="wa-chips" class="wa-chips"></div></div>' +
+            "</div>" +
+            '<div class="wa-step wa-two-col">' +
+              '<div><label class="wa-step-label" for="wa-name"><span class="wa-num">3</span><span>Il tuo nome *</span></label><input id="wa-name" class="wa-input" type="text" placeholder="Es. Maria Rossi" /></div>' +
+              '<div><label class="wa-step-label" for="wa-notes"><span class="wa-num">4</span><span>Note su taglio o stagionatura</span></label><textarea id="wa-notes" class="wa-textarea" placeholder="Es. metà formaggio al timo, marzellina al peperoncino..."></textarea></div>' +
+            "</div>" +
+            '<div id="wa-err" class="wa-error"></div>' +
+            '<a id="wa-btn-1" class="wa-btn-main" href="#" target="_blank" rel="noopener noreferrer">Prenota su WhatsApp · 320 887 0703</a>' +
+            '<div class="wa-sec-row">' +
+              '<span>Numero di riserva: <a id="wa-btn-2" href="#" target="_blank" rel="noopener noreferrer" style="color:var(--secondary); font-weight:700;">WhatsApp 329 315 4460</a></span>' +
+              '<button id="wa-copy" class="wa-copy-btn" type="button">Copia testo messaggio</button>' +
+            "</div>" +
+          "</div>";
+
+        const mGrid = document.getElementById("wa-m-grid");
+        const tabsEl = document.getElementById("wa-tabs");
+        const bannerEl = document.getElementById("wa-cat-banner");
+        const pGrid = document.getElementById("wa-p-grid");
+        const selSum = document.getElementById("wa-sel-sum");
+        const chipsEl = document.getElementById("wa-chips");
+        const nameIn = document.getElementById("wa-name");
+        const notesIn = document.getElementById("wa-notes");
+        const errEl = document.getElementById("wa-err");
+        const btn1 = document.getElementById("wa-btn-1");
+        const btn2 = document.getElementById("wa-btn-2");
+        const btnCopy = document.getElementById("wa-copy");
+
+        function buildMsg() {
+          const m = CONFIG.mercati.find(x => x.id === state.marketId) || CONFIG.mercati[0];
+          const nome = nameIn.value.trim() || "[Nome]";
+          const note = notesIn.value.trim();
+          const lines = [
+            "Ciao " + CONFIG.nomeBrand + ", vorrei prenotare per il ritiro al banco:",
+            "",
+            "• Mercato: " + m.nomeGiorno + " · " + m.comune + " (" + m.luogo + ", " + m.orario + ")",
+            "• Nome: " + nome,
+            "• Prodotti scelti:"
+          ];
+          if (state.selected.length > 0) {
+            state.selected.forEach(p => lines.push("  - " + p));
+          } else {
+            lines.push("  - (indicati nelle note)");
+          }
+          if (note) lines.push("• Note su pezzatura / stagionatura: " + note);
+          lines.push("", "Attendo vostra conferma per il ritiro. Grazie!");
+          return lines.join("\n");
+        }
+
+        function syncLinks() {
+          const enc = encodeURIComponent(buildMsg());
+          btn1.href = "https://wa.me/" + CONFIG.whatsappPrimario + "?text=" + enc;
+          btn2.href = "https://wa.me/" + CONFIG.whatsappSecondario + "?text=" + enc;
+        }
+
+        function validate() {
+          if (!nameIn.value.trim()) {
+            errEl.textContent = "Inserisci il tuo nome prima di aprire WhatsApp, così sappiamo a chi intestare la busta.";
+            errEl.classList.add("is-visible");
+            nameIn.focus();
+            return false;
+          }
+          if (state.selected.length === 0 && !notesIn.value.trim()) {
+            errEl.textContent = "Seleziona almeno un prodotto oppure scrivi nelle note cosa vuoi prenotare.";
+            errEl.classList.add("is-visible");
+            return false;
+          }
+          errEl.classList.remove("is-visible");
+          return true;
+        }
+
+        function renderAll() {
+          mGrid.innerHTML = CONFIG.mercati.map(function (m) {
+            return '<button type="button" class="wa-market-btn' + (m.id === state.marketId ? " is-selected" : "") + '" data-wm="' + m.id + '">' +
+              '<span class="wa-m-day">' + m.nomeGiorno + "</span>" +
+              '<span class="wa-m-city">' + m.comune + "</span>" +
+              '<span class="wa-m-place">' + m.luogo + " (" + m.orario + ")</span>" +
+            "</button>";
+          }).join("");
+
+          tabsEl.innerHTML = CONFIG.categorieBooking.map(function (c) {
+            const cnt = c.prodotti.filter(p => state.selected.indexOf(p.nome) !== -1).length;
+            return '<button type="button" class="wa-tab-btn' + (c.id === "salumi" ? " is-salumi" : "") + (c.id === state.tabId ? " is-active" : "") + '" data-wt="' + c.id + '">' +
+              "<span>" + c.nome + "</span>" + (cnt > 0 ? '<span class="wa-tab-count">' + cnt + "</span>" : "") +
+            "</button>";
+          }).join("");
+
+          const cat = CONFIG.categorieBooking.find(c => c.id === state.tabId) || CONFIG.categorieBooking[0];
+          if (cat.notaProduttore || cat.linkCatalogo) {
+            bannerEl.innerHTML = "<span>" + (cat.notaProduttore || "") + "</span>" +
+              (cat.linkCatalogo ? '<a href="' + cat.linkCatalogo + '" target="_blank" rel="noopener noreferrer">' + cat.testoLinkCatalogo + "</a>" : "");
+            bannerEl.style.display = "flex";
+          } else {
+            bannerEl.style.display = "none";
+          }
+
+          pGrid.innerHTML = "";
+          cat.prodotti.forEach(function (p) {
+            const chk = state.selected.indexOf(p.nome) !== -1;
+            const lbl = document.createElement("label");
+            lbl.className = "wa-prod-item" + (chk ? " is-checked" : "");
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.checked = chk;
+            cb.addEventListener("change", function () {
+              const i = state.selected.indexOf(p.nome);
+              if (i === -1) state.selected.push(p.nome); else state.selected.splice(i, 1);
+              errEl.classList.remove("is-visible");
+              renderAll();
+            });
+            const wrap = document.createElement("span");
+            wrap.innerHTML = '<span class="wa-prod-name">' + p.nome + '</span><span class="wa-prod-note">' + p.nota + "</span>";
+            lbl.appendChild(cb);
+            lbl.appendChild(wrap);
+            pGrid.appendChild(lbl);
+          });
+
+          chipsEl.innerHTML = "";
+          if (state.selected.length === 0) {
+            selSum.textContent = "Nessun prodotto ancora selezionato (puoi anche scrivere tutto nelle note).";
+          } else {
+            selSum.textContent = "Prodotti selezionati (" + state.selected.length + "):";
+            state.selected.forEach(function (nome) {
+              const ch = document.createElement("span");
+              ch.className = "wa-chip";
+              const tx = document.createElement("span");
+              tx.textContent = nome;
+              const rm = document.createElement("button");
+              rm.type = "button";
+              rm.textContent = "×";
+              rm.addEventListener("click", function () {
+                const idx = state.selected.indexOf(nome);
+                if (idx !== -1) state.selected.splice(idx, 1);
+                renderAll();
+              });
+              ch.appendChild(tx);
+              ch.appendChild(rm);
+              chipsEl.appendChild(ch);
+            });
+          }
+
+          mGrid.querySelectorAll("[data-wm]").forEach(b => b.addEventListener("click", function () { state.marketId = b.getAttribute("data-wm"); renderAll(); }));
+          tabsEl.querySelectorAll("[data-wt]").forEach(b => b.addEventListener("click", function () { state.tabId = b.getAttribute("data-wt"); renderAll(); }));
+          syncLinks();
+        }
+
+        [btn1, btn2].forEach(a => a.addEventListener("click", function (e) { syncLinks(); if (!validate()) e.preventDefault(); }));
+        nameIn.addEventListener("input", function () { errEl.classList.remove("is-visible"); syncLinks(); });
+        notesIn.addEventListener("input", function () { errEl.classList.remove("is-visible"); syncLinks(); });
+        btnCopy.addEventListener("click", function () {
+          if (!validate()) return;
+          const m = buildMsg();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(m).then(function () {
+              btnCopy.textContent = "Messaggio copiato!";
+              setTimeout(function () { btnCopy.textContent = "Copia testo messaggio"; }, 2000);
+            });
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = m; document.body.appendChild(ta); ta.select();
+            document.execCommand("copy"); document.body.removeChild(ta);
+            btnCopy.textContent = "Messaggio copiato!";
+            setTimeout(function () { btnCopy.textContent = "Copia testo messaggio"; }, 2000);
+          }
+        });
+
+        renderAll();
+      })();
+    })();
+  </script>
+</body>
+</html>

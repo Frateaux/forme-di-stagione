@@ -1,0 +1,1083 @@
+<!--
+================================================================================
+WIDGET 3 — RICETTARIO INTERATTIVO + PROPONI RICETTA + VOTAZIONI ("Forme di Stagione")
+================================================================================
+COME INSERIRE IN GOOGLE SITES:
+1. Apri la pagina "Le Ricette" in Google Sites.
+2. Fai clic su: Inserisci > Incorpora > Incorpora codice.
+3. Incolla TUTTO il contenuto di questo file e premi Avanti > Inserisci.
+
+ALTEZZA CONSIGLIATA DEL RIQUADRO IN GOOGLE SITES (per evitare doppia scrollbar):
+- Desktop: circa 1120 px (mostra tutte le ricette filtrate in 2 colonne)
+- Mobile (anteprima smartphone): circa 1380 px
+(Quando si apre il dettaglio di una ricetta o il modulo "Proponi la tua ricetta",
+la vista dedicata sostituisce la griglia nello stesso spazio senza doppi scroll.)
+
+COME MODIFICARE RICETTE, PROPOSTE DEI CLIENTI E RECENSIONI:
+Tutto si trova nel blocco "const CONFIG = { ... };" in cima allo <script>.
+================================================================================
+-->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ricettario — Forme di Stagione</title>
+  <style>
+    :root {
+      --surface: #FAF8F5;
+      --surface-alt: #F2EDE4;
+      --white: #FFFFFF;
+      --text: #2C2A29;
+      --text-muted: #6B5E53;
+      --border: #D9CFC2;
+      --wood: #8C7A6B;
+      --primary: #4F6347;
+      --primary-hover: #3E4F37;
+      --secondary: #8B3A3A;
+      --secondary-hover: #712E2E;
+      --star: #B87B1F;
+      --radius: 10px;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    .widget-wrap {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 4px;
+    }
+
+    /* Barra filtri e bottone Proponi Ricetta */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+      margin-bottom: 14px;
+    }
+
+    .filter-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .filter-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .filter-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-count {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .btn-suggest {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--secondary);
+      background: var(--secondary);
+      color: #FFFFFF;
+      cursor: pointer;
+    }
+
+    .btn-suggest:hover {
+      background: var(--secondary-hover);
+      border-color: var(--secondary-hover);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .filter-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--white);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .filter-btn:hover { border-color: var(--wood); }
+
+    .filter-btn.is-active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    /* Griglia ricette */
+    .recipe-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .recipe-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .recipe-card:hover { border-color: var(--wood); }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 7px;
+    }
+
+    .badge-prod {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--primary);
+      background: #E9EFE6;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .badge-prod.is-salumi {
+      color: var(--secondary);
+      background: #F6EAEA;
+    }
+
+    .author-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--star);
+      background: #FFF9EE;
+      border: 1px solid #E6D3B3;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .recipe-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      line-height: 1.3;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .recipe-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .recipe-excerpt {
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .btn-open {
+      align-self: flex-start;
+      margin-top: 4px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 7px;
+      border: 1px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .btn-open:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    /* Vista dettaglio & Vista Proponi Ricetta */
+    .panel-view {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .panel-view.is-visible { display: block; }
+
+    .detail-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .btn-back {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 7px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .btn-back:hover { border-color: var(--wood); }
+
+    .detail-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      line-height: 1.25;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .detail-cols {
+      display: grid;
+      grid-template-columns: 0.9fr 1.3fr;
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    .box-ingredients {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .sec-h {
+      font-size: 13.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .ing-list {
+      list-style: disc;
+      padding-left: 18px;
+      font-size: 14px;
+    }
+
+    .ing-list li { margin-bottom: 5px; }
+
+    .steps-list {
+      padding-left: 20px;
+      font-size: 14.5px;
+    }
+
+    .steps-list li { margin-bottom: 8px; }
+
+    .tip-box {
+      margin-top: 14px;
+      background: var(--surface-alt);
+      border-left: 4px solid var(--wood);
+      border-radius: 6px;
+      padding: 11px 13px;
+      font-size: 14px;
+    }
+
+    .tip-box strong { color: var(--secondary); }
+
+    .detail-actions {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .btn-wa-ing {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: var(--secondary);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 8px;
+    }
+
+    .btn-wa-ing:hover { background: var(--secondary-hover); }
+
+    /* Recensioni approvate */
+    .reviews-box {
+      margin-top: 14px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 13px;
+    }
+
+    .review-item {
+      padding: 8px 0;
+      border-top: 1px solid #EFEAE2;
+      font-size: 13.5px;
+    }
+
+    .review-item:first-of-type { border-top: none; padding-top: 0; }
+
+    /* Box Vota & Recensisci / Modulo Proponi */
+    .rate-box {
+      margin-top: 14px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .stars-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin: 8px 0 10px;
+    }
+
+    .star-btn {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 20px;
+      line-height: 1;
+      padding: 5px 9px;
+      color: #B5ABA0;
+      cursor: pointer;
+    }
+
+    .star-btn.is-on {
+      color: var(--star);
+      background: #FFF8EB;
+      border-color: #DFC392;
+    }
+
+    .star-label {
+      margin-left: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .field-lbl {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .field-in, .field-sel, .field-ta {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--text);
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+    }
+
+    .field-ta { min-height: 82px; resize: vertical; }
+
+    .inline-error {
+      display: none;
+      margin: 8px 0;
+      padding: 8px 10px;
+      border-radius: 7px;
+      background: #F9EAEA;
+      border: 1px solid var(--secondary);
+      color: var(--secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .inline-error.is-visible { display: block; }
+
+    .btn-wa-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 8px;
+    }
+
+    .btn-wa-primary:hover { background: var(--primary-hover); }
+
+    .photo-hint {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .recipe-grid, .detail-cols, .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .detail-title { font-size: 19.5px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="widget-wrap">
+    <div id="filter-bar" class="filter-bar">
+      <div class="filter-top">
+        <span class="filter-title">Filtra per formaggio o salume del banco:</span>
+        <div class="filter-right">
+          <span id="filter-count" class="filter-count"></span>
+          <button id="btn-open-suggest" class="btn-suggest" type="button">+ Proponi la tua ricetta</button>
+        </div>
+      </div>
+      <div id="filter-pills" class="filter-pills"></div>
+    </div>
+
+    <div id="recipe-grid" class="recipe-grid"></div>
+    <article id="detail-view" class="panel-view" aria-live="polite"></article>
+    <section id="suggest-view" class="panel-view" aria-live="polite"></section>
+  </div>
+
+  <script>
+    /* =========================================================================
+     * BLOCCO CONFIGURAZIONE FACILE (modifica solo questo blocco)
+     *
+     * COME PUBBLICARE UNA RICETTA INVIATA DA UN CLIENTE:
+     * Copia un blocco {...} dentro "ricette" e compila:
+     *   autore: "Maria · Mercato di Teano",
+     *
+     * COME AGGIUNGERE UNA VOTAZIONE / RECENSIONE APPROVATA:
+     * Dentro l'array "recensioni: []" della ricetta aggiungi:
+     *   { autore: "Lucia", mercato: "Roccamonfina", stelle: 5, testo: "Provata domenica, semplicissima!" }
+     * ========================================================================= */
+    const CONFIG = {
+      whatsappPrimario: "393208870703", // 320 887 0703
+      mercatiNomi: ["Roccamonfina (Lunedì)", "Venafro (Mercoledì)", "Teano (Sabato)", "Galluccio (Domenica)"],
+      prodottiBanco: [
+        "Pecorino fresco senza sale",
+        "Pecorino primo sale",
+        "Pecorino scamosciato",
+        "Pecorino stagionato (90–360 gg)",
+        "Formaggio maturo al timo",
+        "Pecorino aromatizzato (peperoncino/pepe/finocchietto/rucola/noci/pistacchio/tartufo)",
+        "Ricotta di pecora fresca",
+        "Marzellina (ricotta stagionata)",
+        "Scamorze / Scamorzine fresche",
+        "Caciocavallo (fresco, semistagionato o stagionato)",
+        "Salumi Salumificio Antonucci (Alife)"
+      ],
+      filtri: [
+        "Tutte",
+        "Pecorino Fresco",
+        "Scamosciato",
+        "Stagionato & Timo",
+        "Ricotta & Marzellina",
+        "Caciocavallo & Scamorza",
+        "Salumi"
+      ],
+      ricette: [
+        {
+          id: "crostini-senza-sale",
+          titolo: "Crostini caldi con Pecorino Fresco Senza Sale, miele di castagno e noci",
+          filtro: "Pecorino Fresco",
+          prodotto: "Pecorino fresco senza sale",
+          tempo: "10 min",
+          porzioni: "4 persone",
+          autore: "",
+          recensioni: [],
+          anteprima: "Pane tostato, fette morbide di pecorino dolce, miele di castagno e gherigli di noce.",
+          ingredienti: [
+            "200 g di Pecorino fresco senza sale",
+            "8 fette di pane casereccio",
+            "2 cucchiai di miele di castagno",
+            "8–10 gherigli di noce spezzettati",
+            "Qualche fogliolina di timo fresco (facoltativa)"
+          ],
+          passaggi: [
+            "Tosta le fette di pane su piastra o in forno per 3–4 minuti fino a doratura.",
+            "Taglia il pecorino senza sale a fette di mezzo centimetro e appoggialo sul pane caldo.",
+            "Completa con le noci spezzate, un filo di miele di castagno e servi subito."
+          ],
+          consiglio: "Il pecorino senza sale va servito tiepido, non stracotto: il calore del pane basta a esaltarne la dolcezza di latte."
+        },
+        {
+          id: "torta-ricotta-primosale",
+          titolo: "Torta salata campagnola con Ricotta di Pecora Fresca, spinaci e Primo Sale",
+          filtro: "Ricotta & Marzellina",
+          prodotto: "Ricotta di pecora fresca e Pecorino primo sale",
+          tempo: "45 min",
+          porzioni: "6 fette",
+          autore: "",
+          recensioni: [],
+          anteprima: "Ripieno morbido e asciutto di ricotta di pecora, verdure di campo e cubetti di primo sale.",
+          ingredienti: [
+            "350 g di Ricotta di pecora fresca",
+            "150 g di Pecorino primo sale a cubetti",
+            "400 g di spinaci o biete già sbollentati e strizzati",
+            "1 rotolo di pasta brisée",
+            "2 uova, pepe nero, poco sale"
+          ],
+          passaggi: [
+            "Ripassa gli spinaci ben strizzati in padella con un filo d'olio e lasciali intiepidire.",
+            "Lavora la ricotta fresca con uova, pepe nero, spinaci e cubetti di primo sale.",
+            "Versa nella tortiera foderata di pasta e cuoci a 180 °C per 30–35 minuti."
+          ],
+          consiglio: "Scola la ricotta di pecora in un colino per mezz'ora prima di usarla: il ripieno resterà soffice senza bagnare il fondo."
+        },
+        {
+          id: "mezze-maniche-scamosciato",
+          titolo: "Mezze maniche cremosissime con Pecorino Scamosciato e pepe nero",
+          filtro: "Scamosciato",
+          prodotto: "Pecorino scamosciato",
+          tempo: "20 min",
+          porzioni: "4 persone",
+          autore: "",
+          recensioni: [],
+          anteprima: "La pasta elastica dello scamosciato si scioglie a fuoco spento creando una crema dolce e vellutata.",
+          ingredienti: [
+            "360 g di mezze maniche o rigatoni",
+            "180 g di Pecorino scamosciato a cubetti piccoli o grattugiato largo",
+            "Pepe nero macinato al momento q.b.",
+            "Sale grosso per la pasta"
+          ],
+          passaggi: [
+            "Cuoci la pasta in acqua moderatamente salata e conserva una tazza d'acqua di cottura.",
+            "Trasferisci la pasta in padella a fuoco spento con metà acqua tenuta da parte.",
+            "Unisci lo scamosciato poco alla volta mescolando energicamente fino a ottenere una crema liscia, poi aggiungi pepe nero."
+          ],
+          consiglio: "Grazie alla pasta tenera ed elastica, lo scamosciato fonde con facilità e regala un gusto più dolce rispetto allo stagionato."
+        },
+        {
+          id: "cacio-pepe-stagionato",
+          titolo: "Spaghetti cacio e pepe di casa con Pecorino Stagionato (90–360 giorni)",
+          filtro: "Stagionato & Timo",
+          prodotto: "Pecorino stagionato (90–360 giorni)",
+          tempo: "20 min",
+          porzioni: "4 persone",
+          autore: "",
+          recensioni: [],
+          anteprima: "Il grande classico di casa: crema preparata a parte con acqua tiepida e pepe tostato.",
+          ingredienti: [
+            "360 g di spaghetti o tonnarelli",
+            "180 g di Pecorino stagionato grattugiato fine",
+            "1 cucchiaio raso di pepe nero in grani pestato",
+            "Poco sale grosso per l'acqua"
+          ],
+          passaggi: [
+            "Tosta il pepe pestato in padella larga e sfuma con un mestolo d'acqua di cottura.",
+            "In una ciotola mescola il pecorino grattugiato con acqua tiepida (non bollente) fino a ottenere una crema densa.",
+            "Scola la pasta nella padella fuori dal fuoco, attendi 30 secondi e incorpora la crema di pecorino."
+          ],
+          consiglio: "Per un gusto deciso scegli lo stagionato oltre i 240 giorni; per una cacio e pepe più rotonda chiedi quello intorno ai 90–120 giorni."
+        },
+        {
+          id: "insalata-pere-timo",
+          titolo: "Insalata tiepida di pere, noci e scaglie di Formaggio Maturo al Timo",
+          filtro: "Stagionato & Timo",
+          prodotto: "Formaggio maturo di pecora al timo",
+          tempo: "15 min",
+          porzioni: "4 persone",
+          autore: "",
+          recensioni: [],
+          anteprima: "Un secondo veloce o antipasto profumato con la specialità al timo di Teano, Galluccio e Roccamonfina.",
+          ingredienti: [
+            "160 g di Formaggio maturo di pecora al timo",
+            "2 pere sode a spicchi sottili",
+            "120 g di misticanza o valeriana",
+            "40 g di noci sgusciate",
+            "Olio extravergine d'oliva e poche gocce di limone"
+          ],
+          passaggi: [
+            "Disponi la misticanza su un piatto da portata largo.",
+            "Scotta gli spicchi di pera per 1 minuto in padella antiaderente ben calda.",
+            "Completa con noci spezzate, scaglie di formaggio al timo e un filo d'olio a crudo."
+          ],
+          consiglio: "L'aroma naturale del timo è già protagonista: usa pochissimo limone per non coprire le note erbacee del formaggio."
+        },
+        {
+          id: "paccheri-marzellina",
+          titolo: "Paccheri al pomodoro rustico con Marzellina grattugiata",
+          filtro: "Ricotta & Marzellina",
+          prodotto: "Ricotta di pecora stagionata Marzellina",
+          tempo: "25 min",
+          porzioni: "4 persone",
+          autore: "",
+          recensioni: [],
+          anteprima: "Sugo semplice di pomodoro e basilico completato fuori dal fuoco con riccioli di marzellina.",
+          ingredienti: [
+            "360 g di paccheri o rigatoni",
+            "120 g di Ricotta stagionata Marzellina (naturale, timo o peperoncino)",
+            "500 ml di passata rustica di pomodoro",
+            "1 spicchio d'aglio, olio extravergine, basilico fresco, sale"
+          ],
+          passaggi: [
+            "Prepara il sugo cuocendo il pomodoro per 15 minuti con olio, aglio (da togliere) e basilico.",
+            "Scola i paccheri al dente e falli insaporire un minuto in padella.",
+            "Fuori dal fuoco aggiungi abbondante marzellina grattugiata larga o a lamelle sottili."
+          ],
+          consiglio: "Provala anche nella versione aromatizzata al peperoncino per dare subito sprint a un sugo semplice."
+        },
+        {
+          id: "caciocavallo-piastra",
+          titolo: "Caciocavallo fresco alla piastra con erbe aromatiche e pane casereccio",
+          filtro: "Caciocavallo & Scamorza",
+          prodotto: "Caciocavallo fresco (circa 7 giorni)",
+          tempo: "10 min",
+          porzioni: "4 persone",
+          autore: "",
+          recensioni: [],
+          anteprima: "Crosta dorata fuori e cuore morbido e filante dentro, pronto in dieci minuti.",
+          ingredienti: [
+            "350 g di Caciocavallo fresco (circa 7 giorni)",
+            "4 fette grandi di pane casereccio",
+            "Origano secco o timo fresco"
+          ],
+          passaggi: [
+            "Taglia il caciocavallo a fette spesse almeno 1,5 cm.",
+            "Scalda bene una piastra o padella antiaderente pesante senza grassi.",
+            "Cuoci 45–60 secondi per lato fino a doratura e servi subito sul pane caldo con origano."
+          ],
+          consiglio: "Il taglio spesso almeno un dito è il trucco per non far sciogliere la fetta prima che faccia crosticina."
+        },
+        {
+          id: "scamorzine-forno",
+          titolo: "Scamorzine fresche al forno in coccio con pomodorini e origano",
+          filtro: "Caciocavallo & Scamorza",
+          prodotto: "Scamorze e scamorzine fresche",
+          tempo: "20 min",
+          porzioni: "4 persone",
+          autore: "",
+          recensioni: [],
+          anteprima: "Piatto caldo da fare in venti minuti, ideale con pane abbrustolito.",
+          ingredienti: [
+            "4 Scamorzine fresche (o 1 scamorza grande a fette spesse)",
+            "200 g di pomodorini datterini a metà",
+            "Origano, olio extravergine d'oliva, sale",
+            "Pane tostato per accompagnare"
+          ],
+          passaggi: [
+            "Metti i pomodorini conditi con olio, sale e origano sul fondo di 4 coccetti.",
+            "Incidi a croce la cima delle scamorzine e appoggiale sopra i pomodorini.",
+            "Inforna a 200 °C per 10–12 minuti finché filano e servi subito."
+          ],
+          consiglio: "Le scamorzine fresche mantengono in forno tutta la dolcezza del latte di mucca senza rilasciare acqua."
+        },
+        {
+          id: "rigatoni-zucchine-caciocavallo",
+          titolo: "Rigatoni con zucchine e crema di Caciocavallo stagionato (180 giorni)",
+          filtro: "Caciocavallo & Scamorza",
+          prodotto: "Caciocavallo stagionato (180+ giorni)",
+          tempo: "25 min",
+          porzioni: "4 persone",
+          autore: "",
+          recensioni: [],
+          anteprima: "Zucchine dorate legate a fuoco spento con la sapidità piena del caciocavallo oltre 6 mesi.",
+          ingredienti: [
+            "360 g di rigatoni",
+            "130 g di Caciocavallo stagionato (180+ giorni) grattugiato fine",
+            "3 zucchine medie a rondelle sottili",
+            "1 spicchio d'aglio, olio extravergine, basilico, sale e pepe"
+          ],
+          passaggi: [
+            "Rosola le zucchine con olio e aglio (poi eliminalo) finché sono dorate e tenere.",
+            "Scola i rigatoni al dente nella padella con un po' d'acqua di cottura.",
+            "Spegni il fuoco, incorpora il caciocavallo stagionato e il basilico mescolando rapidamente."
+          ],
+          consiglio: "Il caciocavallo da 180 giorni e oltre lega la pasta con le verdure dolci senza bisogno di panna né burro."
+        },
+        {
+          id: "tagliere-rustico-mercato",
+          titolo: "Il tagliere rustico del mercato: salumi stagionati e pecorini aromatizzati",
+          filtro: "Salumi",
+          prodotto: "Salumi Salumificio Antonucci (Alife) e Pecorini",
+          tempo: "15 min",
+          porzioni: "4–6 persone",
+          autore: "",
+          recensioni: [],
+          anteprima: "L'ordine giusto dal gusto più delicato a quello più deciso per valorizzare ogni fetta.",
+          ingredienti: [
+            "2–3 salumi del Salumificio Antonucci di Alife (soppressata, salsiccia stagionata, salame tipo Napoli o capocollo)",
+            "2 pecorini aromatizzati (es. noci, finocchietto, pepe nero o rucola)",
+            "1 spicchio di formaggio maturo al timo",
+            "Miele di castagno, olive e pane casereccio"
+          ],
+          passaggi: [
+            "Togli salumi e formaggi dal frigo 25–30 minuti prima di servirli.",
+            "Affetta i salumi (diagonale per la salsiccia, sottile per capocollo, filone e soppressata).",
+            "Taglia i pecorini dalla punta verso la crosta e disponili dal più dolce al più intenso."
+          ],
+          consiglio: "Inizia l'assaggio da capocollo, filone, finocchietto o noci, passa al timo e alla soppressata Antonucci e lascia per ultimi peperoncino o tartufo."
+        }
+      ]
+    };
+
+    (function initRecipeWidget() {
+      let activeFilter = "Tutte";
+      const STAR_LABELS = ["", "1/5 · Da rivedere", "2/5 · Discreta", "3/5 · Buona", "4/5 · Molto buona", "5/5 · Ottima!"];
+
+      const filterBar = document.getElementById("filter-bar");
+      const filterCount = document.getElementById("filter-count");
+      const filterPills = document.getElementById("filter-pills");
+      const btnSuggest = document.getElementById("btn-open-suggest");
+      const recipeGrid = document.getElementById("recipe-grid");
+      const detailView = document.getElementById("detail-view");
+      const suggestView = document.getElementById("suggest-view");
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function getAvgRating(recipe) {
+        if (!recipe.recensioni || recipe.recensioni.length === 0) return null;
+        const sum = recipe.recensioni.reduce((acc, r) => acc + (Number(r.stelle) || 5), 0);
+        return (sum / recipe.recensioni.length).toFixed(1).replace(".", ",");
+      }
+
+      function getFilteredRecipes() {
+        if (activeFilter === "Tutte") return CONFIG.ricette;
+        return CONFIG.ricette.filter(r => r.filtro === activeFilter);
+      }
+
+      function showGrid() {
+        detailView.classList.remove("is-visible");
+        detailView.innerHTML = "";
+        suggestView.classList.remove("is-visible");
+        suggestView.innerHTML = "";
+        recipeGrid.style.display = "grid";
+        filterBar.style.display = "block";
+      }
+
+      function renderFilters() {
+        filterPills.innerHTML = "";
+        CONFIG.filtri.forEach(function (f) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "filter-btn" + (f === activeFilter ? " is-active" : "");
+          btn.textContent = f;
+          btn.addEventListener("click", function () {
+            activeFilter = f;
+            showGrid();
+            renderFilters();
+            renderGrid();
+          });
+          filterPills.appendChild(btn);
+        });
+      }
+
+      function openSuggest() {
+        filterBar.style.display = "none";
+        recipeGrid.style.display = "none";
+        detailView.classList.remove("is-visible");
+        suggestView.classList.add("is-visible");
+
+        suggestView.innerHTML =
+          '<div class="detail-top">' +
+            '<button type="button" class="btn-back" id="sg-back">← Tutte le ricette</button>' +
+            '<span class="recipe-meta">Le migliori ricette dei clienti vengono pubblicate sul sito</span>' +
+          "</div>" +
+          '<h2 class="detail-title">Proponi la tua ricetta del banco</h2>' +
+          '<p style="font-size:14px; color:var(--text-muted); margin-bottom:14px;">Raccontaci come cucini i nostri formaggi o salumi: Rosa leggerà la proposta e le ricette più adatte saranno pubblicate qui con il tuo nome.</p>' +
+          '<div class="form-grid-2">' +
+            '<div><label class="field-lbl" for="sg-name">Il tuo nome *</label><input id="sg-name" class="field-in" type="text" placeholder="Es. Maria" /></div>' +
+            '<div><label class="field-lbl" for="sg-market">Il tuo mercato (facoltativo)</label><select id="sg-market" class="field-sel"><option value="">Seleziona...</option>' +
+              CONFIG.mercatiNomi.map(m => '<option value="' + escapeHtml(m) + '">' + escapeHtml(m) + "</option>").join("") +
+            "</select></div>" +
+          "</div>" +
+          '<div class="form-grid-2">' +
+            '<div><label class="field-lbl" for="sg-prod">Prodotto del banco usato *</label><select id="sg-prod" class="field-sel">' +
+              CONFIG.prodottiBanco.map(p => '<option value="' + escapeHtml(p) + '">' + escapeHtml(p) + "</option>").join("") +
+            "</select></div>" +
+            '<div><label class="field-lbl" for="sg-title">Titolo della ricetta *</label><input id="sg-title" class="field-in" type="text" placeholder="Es. Pasta al forno con scamorzine e salame" /></div>' +
+          "</div>" +
+          '<div style="margin-bottom:10px;">' +
+            '<label class="field-lbl" for="sg-body">Ingredienti e preparazione in breve *</label>' +
+            '<textarea id="sg-body" class="field-ta" placeholder="Scrivi gli ingredienti principali e i passaggi semplici per prepararla..."></textarea>' +
+          "</div>" +
+          '<div id="sg-err" class="inline-error"></div>' +
+          '<div class="detail-actions" style="border-top:none; padding-top:4px;">' +
+            '<a id="sg-send" class="btn-wa-primary" href="#" target="_blank" rel="noopener noreferrer">Invia ricetta su WhatsApp</a>' +
+          "</div>" +
+          '<p class="photo-hint">Consiglio: una volta aperta la chat WhatsApp puoi allegare subito anche la foto del tuo piatto!</p>';
+
+        const sgName = document.getElementById("sg-name");
+        const sgMarket = document.getElementById("sg-market");
+        const sgProd = document.getElementById("sg-prod");
+        const sgTitle = document.getElementById("sg-title");
+        const sgBody = document.getElementById("sg-body");
+        const sgErr = document.getElementById("sg-err");
+        const sgSend = document.getElementById("sg-send");
+
+        function updateSuggestLink() {
+          const lines = [
+            "Ciao Rosa! Vorrei proporre una ricetta per il sito Forme di Stagione:",
+            "",
+            "• Nome: " + (sgName.value.trim() || "[Nome]"),
+            sgMarket.value ? "• Mercato: " + sgMarket.value : "",
+            "• Prodotto del banco: " + sgProd.value,
+            "• Titolo ricetta: " + (sgTitle.value.trim() || "[Titolo]"),
+            "• Ricetta:\n" + (sgBody.value.trim() || "[Testo]")
+          ].filter(Boolean);
+          sgSend.href = "https://wa.me/" + CONFIG.whatsappPrimario + "?text=" + encodeURIComponent(lines.join("\n"));
+        }
+
+        [sgName, sgMarket, sgProd, sgTitle, sgBody].forEach(el => el.addEventListener("input", function () {
+          sgErr.classList.remove("is-visible");
+          updateSuggestLink();
+        }));
+
+        sgSend.addEventListener("click", function (e) {
+          updateSuggestLink();
+          if (!sgName.value.trim() || !sgTitle.value.trim() || !sgBody.value.trim()) {
+            e.preventDefault();
+            sgErr.textContent = "Compila il tuo nome, il titolo e il testo della ricetta prima di inviare su WhatsApp.";
+            sgErr.classList.add("is-visible");
+          }
+        });
+
+        document.getElementById("sg-back").addEventListener("click", showGrid);
+        updateSuggestLink();
+      }
+
+      function openDetail(recipe) {
+        filterBar.style.display = "none";
+        recipeGrid.style.display = "none";
+        suggestView.classList.remove("is-visible");
+        detailView.classList.add("is-visible");
+
+        const waMsg = 'Ciao! Ho visto la ricetta "' + recipe.titolo + '" sul sito e vorrei prenotare per il prossimo mercato: ' + recipe.prodotto + ".";
+        const waUrl = "https://wa.me/" + CONFIG.whatsappPrimario + "?text=" + encodeURIComponent(waMsg);
+        const isSalumi = recipe.filtro === "Salumi";
+        const avg = getAvgRating(recipe);
+
+        let reviewsHtml = "";
+        if (recipe.recensioni && recipe.recensioni.length > 0) {
+          reviewsHtml =
+            '<div class="reviews-box">' +
+              '<h3 class="sec-h">Pareri dei clienti (' + avg + ' ★ su 5 · ' + recipe.recensioni.length + ')</h3>' +
+              recipe.recensioni.map(function (rv) {
+                const stars = "★".repeat(rv.stelle || 5) + "☆".repeat(5 - (rv.stelle || 5));
+                return '<div class="review-item">' +
+                  '<strong style="color:var(--star);">' + stars + "</strong> · <strong>" + escapeHtml(rv.autore) + "</strong>" +
+                  (rv.mercato ? " (" + escapeHtml(rv.mercato) + ")" : "") +
+                  ": " + escapeHtml(rv.testo) +
+                "</div>";
+              }).join("") +
+            "</div>";
+        }
+
+        detailView.innerHTML =
+          '<div class="detail-top">' +
+            '<button type="button" class="btn-back" id="btn-back-top">← Tutte le ricette</button>' +
+            '<span class="recipe-meta">' + escapeHtml(recipe.tempo) + " · " + escapeHtml(recipe.porzioni) + "</span>" +
+          "</div>" +
+          '<div class="badge-row">' +
+            '<span class="badge-prod' + (isSalumi ? " is-salumi" : "") + '">' + escapeHtml(recipe.prodotto) + "</span>" +
+            (recipe.autore ? '<span class="author-badge">Ricetta suggerita da ' + escapeHtml(recipe.autore) + "</span>" : "") +
+            (avg ? '<span class="rating-pill">★ ' + avg + " / 5</span>" : "") +
+          "</div>" +
+          '<h2 class="detail-title">' + escapeHtml(recipe.titolo) + "</h2>" +
+          '<div class="detail-cols">' +
+            '<div class="box-ingredients">' +
+              '<h3 class="sec-h">Ingredienti</h3>' +
+              '<ul class="ing-list">' + recipe.ingredienti.map(i => "<li>" + escapeHtml(i) + "</li>").join("") + "</ul>" +
+            "</div>" +
+            "<div>" +
+              '<h3 class="sec-h">Preparazione</h3>' +
+              '<ol class="steps-list">' + recipe.passaggi.map(s => "<li>" + escapeHtml(s) + "</li>").join("") + "</ol>" +
+            "</div>" +
+          "</div>" +
+          '<div class="tip-box"><strong>Il consiglio del banco:</strong> ' + escapeHtml(recipe.consiglio) + "</div>" +
+          reviewsHtml +
+          '<div class="rate-box">' +
+            '<h3 class="sec-h" style="margin-bottom:4px;">Hai provato questa ricetta? Lascia un voto e un parere</h3>' +
+            '<p style="font-size:13px; color:var(--text-muted);">Il tuo commento viene inviato su WhatsApp e, dopo verifica, aggiunto tra i pareri del banco.</p>' +
+            '<div class="stars-row" id="rv-stars">' +
+              [1, 2, 3, 4, 5].map(n => '<button type="button" class="star-btn" data-star="' + n + '" aria-label="' + n + ' stelle">★</button>').join("") +
+              '<span class="star-label" id="rv-star-lbl">Scegli da 1 a 5 stelle</span>' +
+            "</div>" +
+            '<div class="form-grid-2">' +
+              '<div><label class="field-lbl" for="rv-name">Il tuo nome *</label><input id="rv-name" class="field-in" type="text" placeholder="Es. Lucia" /></div>' +
+              '<div><label class="field-lbl" for="rv-comment">Breve parere (facoltativo)</label><input id="rv-comment" class="field-in" type="text" placeholder="Es. Provata con lo scamosciato, buonissima!" /></div>' +
+            "</div>" +
+            '<div id="rv-err" class="inline-error"></div>' +
+            '<a id="rv-send" class="btn-wa-primary" href="#" target="_blank" rel="noopener noreferrer">Invia voto e parere su WhatsApp</a>' +
+          "</div>" +
+          '<div class="detail-actions">' +
+            '<a class="btn-wa-ing" href="' + waUrl + '" target="_blank" rel="noopener noreferrer">Prenota "' + escapeHtml(recipe.prodotto) + '" per il prossimo mercato</a>' +
+            '<button type="button" class="btn-back" id="btn-back-bottom">← Torna all\'elenco</button>' +
+          "</div>";
+
+        let selectedStars = 0;
+        const starBtns = detailView.querySelectorAll(".star-btn");
+        const starLbl = document.getElementById("rv-star-lbl");
+        const rvName = document.getElementById("rv-name");
+        const rvComment = document.getElementById("rv-comment");
+        const rvErr = document.getElementById("rv-err");
+        const rvSend = document.getElementById("rv-send");
+
+        function updateReviewLink() {
+          const starsTxt = selectedStars ? ("★".repeat(selectedStars) + " (" + selectedStars + "/5)") : "[da selezionare]";
+          const lines = [
+            "Ciao! Valutazione ricetta su Forme di Stagione:",
+            "• Ricetta: " + recipe.titolo,
+            "• Voto: " + starsTxt,
+            "• Nome: " + (rvName.value.trim() || "[Nome]")
+          ];
+          if (rvComment.value.trim()) lines.push("• Parere: " + rvComment.value.trim());
+          rvSend.href = "https://wa.me/" + CONFIG.whatsappPrimario + "?text=" + encodeURIComponent(lines.join("\n"));
+        }
+
+        starBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            selectedStars = Number(btn.getAttribute("data-star"));
+            starBtns.forEach(b => b.classList.toggle("is-on", Number(b.getAttribute("data-star")) <= selectedStars));
+            starLbl.textContent = STAR_LABELS[selectedStars];
+            rvErr.classList.remove("is-visible");
+            updateReviewLink();
+          });
+        });
+
+        [rvName, rvComment].forEach(el => el.addEventListener("input", function () {
+          rvErr.classList.remove("is-visible");
+          updateReviewLink();
+        }));
+
+        rvSend.addEventListener("click", function (e) {
+          updateReviewLink();
+          if (!selectedStars) {
+            e.preventDefault();
+            rvErr.textContent = "Seleziona prima quante stelle vuoi dare alla ricetta.";
+            rvErr.classList.add("is-visible");
+            return;
+          }
+          if (!rvName.value.trim()) {
+            e.preventDefault();
+            rvErr.textContent = "Inserisci il tuo nome prima di inviare la valutazione su WhatsApp.";
+            rvErr.classList.add("is-visible");
+          }
+        });
+
+        document.getElementById("btn-back-top").addEventListener("click", showGrid);
+        document.getElementById("btn-back-bottom").addEventListener("click", showGrid);
+        updateReviewLink();
+      }
+
+      function renderGrid() {
+        const list = getFilteredRecipes();
+        filterCount.textContent = list.length + (list.length === 1 ? " ricetta" : " ricette");
+        recipeGrid.innerHTML = "";
+
+        list.forEach(function (recipe) {
+          const card = document.createElement("article");
+          card.className = "recipe-card";
+          const isSalumi = recipe.filtro === "Salumi";
+          const avg = getAvgRating(recipe);
+
+          card.innerHTML =
+            "<div>" +
+              '<div class="badge-row">' +
+                '<span class="badge-prod' + (isSalumi ? " is-salumi" : "") + '">' + escapeHtml(recipe.prodotto) + "</span>" +
+                (recipe.autore ? '<span class="author-badge">Di ' + escapeHtml(recipe.autore) + "</span>" : "") +
+                (avg ? '<span class="rating-pill">★ ' + avg + "</span>" : "") +
+              "</div>" +
+              '<h3 class="recipe-title">' + escapeHtml(recipe.titolo) + "</h3>" +
+              '<p class="recipe-meta">' + escapeHtml(recipe.tempo) + " · " + escapeHtml(recipe.porzioni) + "</p>" +
+              '<p class="recipe-excerpt">' + escapeHtml(recipe.anteprima) + "</p>" +
+            "</div>" +
+            '<button type="button" class="btn-open">Vedi ricetta</button>';
+
+          card.querySelector(".btn-open").addEventListener("click", function () {
+            openDetail(recipe);
+          });
+          recipeGrid.appendChild(card);
+        });
+      }
+
+      btnSuggest.addEventListener("click", openSuggest);
+      renderFilters();
+      renderGrid();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,496 @@
+<!--
+================================================================================
+WIDGET 1 — PROSSIMO MERCATO ("Forme di Stagione")
+================================================================================
+COME INSERIRE IN GOOGLE SITES:
+1. Apri la pagina (Home oppure I 4 Mercati) in Google Sites.
+2. Fai clic su: Inserisci > Incorpora > Incorpora codice.
+3. Incolla TUTTO il contenuto di questo file e premi Avanti > Inserisci.
+
+ALTEZZA CONSIGLIATA DEL RIQUADRO IN GOOGLE SITES (per evitare doppia scrollbar):
+- Desktop: circa 290 px (trascina il bordo inferiore fino a vedere tutta la striscia dei 4 mercati senza barre di scorrimento)
+- Mobile (anteprima smartphone): circa 390 px
+
+COME MODIFICARE I DATI:
+Tutte le informazioni su numero WhatsApp, orari, piazze e link Google Maps sono
+raccolte nel blocco "const CONFIG = { ... };" all'inizio dello <script>.
+================================================================================
+-->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prossimo Mercato — Forme di Stagione</title>
+  <style>
+    :root {
+      --bg-page: transparent;
+      --surface: #FAF8F5;
+      --surface-alt: #F2EDE4;
+      --text: #2C2A29;
+      --text-muted: #6B5E53;
+      --border: #D9CFC2;
+      --wood: #8C7A6B;
+      --primary: #4F6347;
+      --primary-hover: #3E4F37;
+      --secondary: #8B3A3A;
+      --secondary-hover: #712E2E;
+      --radius: 10px;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      background: var(--bg-page);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .widget-wrap {
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 4px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(44, 42, 41, 0.05);
+    }
+
+    .top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .status-badge.is-today {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    .date-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .main-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .market-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .market-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .meta-label {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .sub-note {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+      text-align: center;
+      flex: 1 1 180px;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      border: 1px solid var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--secondary);
+      color: #FFFFFF;
+      border: 1px solid var(--secondary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--secondary-hover);
+      border-color: var(--secondary-hover);
+    }
+
+    .week-strip {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .week-pill {
+      display: block;
+      text-decoration: none;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 8px;
+      color: var(--text);
+      transition: border-color 0.15s ease;
+    }
+
+    .week-pill:hover {
+      border-color: var(--wood);
+    }
+
+    .week-pill.is-active {
+      border-color: var(--primary);
+      background: #E9EFE6;
+    }
+
+    .pill-day {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .week-pill.is-active .pill-day {
+      color: var(--primary);
+    }
+
+    .pill-city {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 640px) {
+      .card {
+        padding: 18px 20px;
+      }
+
+      .main-grid {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .market-info {
+        flex: 1 1 auto;
+        padding-right: 12px;
+      }
+
+      .actions {
+        flex: 0 0 auto;
+        flex-direction: column;
+        min-width: 210px;
+      }
+
+      .btn {
+        flex: 0 0 auto;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .week-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .market-title {
+        font-size: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="widget-wrap">
+    <section class="card" aria-live="polite">
+      <div class="top-row">
+        <span id="status-badge" class="status-badge">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="status-text">Prossimo mercato</span>
+        </span>
+        <span id="date-label" class="date-label"></span>
+      </div>
+
+      <div class="main-grid">
+        <div class="market-info">
+          <h2 id="market-title" class="market-title">Caricamento mercato...</h2>
+          <div class="market-meta">
+            <span class="meta-item"><span class="meta-label">Orario:</span> <span id="market-time"></span></span>
+            <span class="meta-item"><span class="meta-label">Dove:</span> <span id="market-place"></span></span>
+          </div>
+          <p id="sub-note" class="sub-note"></p>
+        </div>
+
+        <div class="actions">
+          <a id="btn-maps" class="btn btn-primary" href="#" target="_blank" rel="noopener noreferrer">
+            Apri su Google Maps
+          </a>
+          <a id="btn-whatsapp" class="btn btn-secondary" href="#" target="_blank" rel="noopener noreferrer">
+            Prenota per questo mercato
+          </a>
+        </div>
+      </div>
+
+      <div id="week-strip" class="week-strip" aria-label="Calendario settimanale dei 4 mercati"></div>
+    </section>
+  </div>
+
+  <script>
+    /* =========================================================================
+     * BLOCCO CONFIGURAZIONE FACILE (modifica solo i valori qui sotto)
+     * - giornoSettimana: 0 = Domenica, 1 = Lunedì, 2 = Martedì, 3 = Mercoledì,
+     *                    4 = Giovedì, 5 = Venerdì, 6 = Sabato
+     * ========================================================================= */
+    const CONFIG = {
+      nomeBrand: "Forme di Stagione",
+      whatsappPrimario: "393208870703", // Numero con prefisso 39 senza "+" né spazi
+      mercati: [
+        {
+          id: "roccamonfina",
+          giornoSettimana: 1,
+          nomeGiorno: "Lunedì",
+          giornoBreve: "Lun",
+          comune: "Roccamonfina",
+          provincia: "CE",
+          orario: "08:00 – 12:00",
+          oraInizio: 8,
+          oraFine: 12,
+          luogo: "Piazza Nicola Amore",
+          mapsUrl: "https://www.google.com/maps/search/?api=1&query=Piazza+Nicola+Amore,+Roccamonfina+CE"
+        },
+        {
+          id: "venafro",
+          giornoSettimana: 3,
+          nomeGiorno: "Mercoledì",
+          giornoBreve: "Mer",
+          comune: "Venafro",
+          provincia: "IS",
+          orario: "08:00 – 12:00",
+          oraInizio: 8,
+          oraFine: 12,
+          luogo: "Via Maiella",
+          mapsUrl: "https://www.google.com/maps/search/?api=1&query=Via+Maiella,+Venafro+IS"
+        },
+        {
+          id: "teano",
+          giornoSettimana: 6,
+          nomeGiorno: "Sabato",
+          giornoBreve: "Sab",
+          comune: "Teano",
+          provincia: "CE",
+          orario: "08:00 – 12:00",
+          oraInizio: 8,
+          oraFine: 12,
+          luogo: "Piazza Vescovato",
+          mapsUrl: "https://www.google.com/maps/search/?api=1&query=Piazza+Vescovato,+Teano+CE"
+        },
+        {
+          id: "galluccio",
+          giornoSettimana: 0,
+          nomeGiorno: "Domenica",
+          giornoBreve: "Dom",
+          comune: "Galluccio",
+          provincia: "CE",
+          orario: "08:00 – 12:00",
+          oraInizio: 8,
+          oraFine: 12,
+          luogo: "Via Mazzini",
+          mapsUrl: "https://www.google.com/maps/search/?api=1&query=Via+Mazzini,+Galluccio+CE"
+        }
+      ]
+    };
+
+    (function initWidget() {
+      const MESI = [
+        "gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno",
+        "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"
+      ];
+
+      const now = new Date();
+      const todayDow = now.getDay();
+      const currentHour = now.getHours() + now.getMinutes() / 60;
+
+      let chosenMarket = null;
+      let minDays = 99;
+      let isTodayActive = false;
+      let endedTodayNote = "";
+
+      const todayMarket = CONFIG.mercati.find(m => m.giornoSettimana === todayDow);
+
+      if (todayMarket && currentHour < todayMarket.oraFine) {
+        chosenMarket = todayMarket;
+        minDays = 0;
+        isTodayActive = true;
+      } else {
+        if (todayMarket && currentHour >= todayMarket.oraFine) {
+          endedTodayNote = "Il mercato di oggi a " + todayMarket.comune + " si è concluso alle " + String(todayMarket.oraFine).padStart(2, "0") + ":00.";
+        }
+        CONFIG.mercati.forEach(function (m) {
+          let diff = (m.giornoSettimana - todayDow + 7) % 7;
+          if (diff === 0) diff = 7;
+          if (diff < minDays) {
+            minDays = diff;
+            chosenMarket = m;
+          }
+        });
+      }
+
+      const targetDate = new Date(now);
+      targetDate.setDate(now.getDate() + minDays);
+      const formattedDate = targetDate.getDate() + " " + MESI[targetDate.getMonth()];
+
+      const badgeEl = document.getElementById("status-badge");
+      const statusTextEl = document.getElementById("status-text");
+      const dateLabelEl = document.getElementById("date-label");
+      const titleEl = document.getElementById("market-title");
+      const timeEl = document.getElementById("market-time");
+      const placeEl = document.getElementById("market-place");
+      const subNoteEl = document.getElementById("sub-note");
+      const btnMaps = document.getElementById("btn-maps");
+      const btnWa = document.getElementById("btn-whatsapp");
+      const weekStrip = document.getElementById("week-strip");
+
+      if (isTodayActive) {
+        badgeEl.classList.add("is-today");
+        statusTextEl.textContent = "Oggi siamo al mercato di " + chosenMarket.comune + "!";
+        if (currentHour >= chosenMarket.oraInizio) {
+          dateLabelEl.textContent = "Banco aperto adesso · " + chosenMarket.nomeGiorno + " " + formattedDate;
+        } else {
+          dateLabelEl.textContent = "Stamattina dalle " + String(chosenMarket.oraInizio).padStart(2, "0") + ":00 · " + formattedDate;
+        }
+        titleEl.textContent = chosenMarket.comune + " (" + chosenMarket.provincia + ")";
+        subNoteEl.textContent = "Passa al banco in piazza oppure scrivici su WhatsApp per trovare la tua busta pronta.";
+      } else {
+        const prefix = minDays === 1 ? "Domani · " : "Tra " + minDays + " giorni · ";
+        statusTextEl.textContent = "Prossimo appuntamento";
+        dateLabelEl.textContent = prefix + chosenMarket.nomeGiorno + " " + formattedDate;
+        titleEl.textContent = chosenMarket.nomeGiorno + " a " + chosenMarket.comune + " (" + chosenMarket.provincia + ")";
+        subNoteEl.textContent = endedTodayNote || "Prenota su WhatsApp e ritira direttamente al banco senza attese.";
+      }
+
+      timeEl.textContent = chosenMarket.orario;
+      placeEl.textContent = chosenMarket.luogo + ", " + chosenMarket.comune;
+      btnMaps.href = chosenMarket.mapsUrl;
+
+      const waMsg = "Ciao! Vorrei prenotare alcuni prodotti per il mercato di " +
+        chosenMarket.nomeGiorno + " (" + formattedDate + ") a " + chosenMarket.comune +
+        " (" + chosenMarket.luogo + "). Ecco cosa vorrei:";
+      btnWa.href = "https://wa.me/" + CONFIG.whatsappPrimario + "?text=" + encodeURIComponent(waMsg);
+
+      CONFIG.mercati.forEach(function (m) {
+        const pill = document.createElement("a");
+        pill.className = "week-pill" + (m.id === chosenMarket.id ? " is-active" : "");
+        pill.href = m.mapsUrl;
+        pill.target = "_blank";
+        pill.rel = "noopener noreferrer";
+        pill.title = m.nomeGiorno + " · " + m.luogo + " (" + m.orario + ")";
+
+        const daySpan = document.createElement("span");
+        daySpan.className = "pill-day";
+        daySpan.textContent = m.giornoBreve + " · 08–12";
+
+        const citySpan = document.createElement("span");
+        citySpan.className = "pill-city";
+        citySpan.textContent = m.comune;
+
+        pill.appendChild(daySpan);
+        pill.appendChild(citySpan);
+        weekStrip.appendChild(pill);
+      });
+    })();
+  </script>
+</body>
+</html>

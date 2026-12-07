@@ -1,0 +1,887 @@
+<!--
+================================================================================
+WIDGET 2 — PRENOTAZIONE RAPIDA WHATSAPP ("Forme di Stagione")
+================================================================================
+COME INSERIRE IN GOOGLE SITES:
+1. Apri la pagina "Prenota e Ritira" in Google Sites.
+2. Fai clic su: Inserisci > Incorpora > Incorpora codice.
+3. Incolla TUTTO il contenuto di questo file e premi Avanti > Inserisci.
+
+ALTEZZA CONSIGLIATA DEL RIQUADRO IN GOOGLE SITES (per evitare doppia scrollbar):
+- Desktop: circa 850 px
+- Mobile (anteprima smartphone): circa 960 px
+(I prodotti sono divisi in 3 schede a tab così il modulo resta compatto e non si
+allunga troppo sullo schermo del telefono.)
+
+COME MODIFICARE I DATI:
+Tutte le opzioni (numeri WhatsApp, mercati e lista dei prodotti prenotabili)
+sono isolate nel blocco "const CONFIG = { ... };" in cima allo <script>.
+================================================================================
+-->
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prenota su WhatsApp — Forme di Stagione</title>
+  <style>
+    :root {
+      --surface: #FAF8F5;
+      --surface-alt: #F2EDE4;
+      --white: #FFFFFF;
+      --text: #2C2A29;
+      --text-muted: #6B5E53;
+      --border: #D9CFC2;
+      --wood: #8C7A6B;
+      --primary: #4F6347;
+      --primary-hover: #3E4F37;
+      --secondary: #8B3A3A;
+      --secondary-hover: #712E2E;
+      --radius: 10px;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      background: transparent;
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .widget-wrap {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 4px;
+    }
+
+    .form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      box-shadow: 0 2px 10px rgba(44, 42, 41, 0.05);
+    }
+
+    .header-box {
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .header-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .step-block {
+      margin-bottom: 18px;
+    }
+
+    .step-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Mercati */
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .market-btn {
+      text-align: left;
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .market-btn:hover {
+      border-color: var(--wood);
+    }
+
+    .market-btn.is-selected {
+      background: #E9EFE6;
+      border-color: var(--primary);
+    }
+
+    .m-day {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--primary);
+      letter-spacing: 0.03em;
+    }
+
+    .m-city {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .m-place {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Tab categorie */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .tab-btn {
+      flex: 1 1 130px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .tab-btn.is-active {
+      background: var(--primary);
+      color: #FFFFFF;
+      border-color: var(--primary);
+    }
+
+    .tab-btn.is-salumi.is-active {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .tab-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .tab-btn:not(.is-active) .tab-count {
+      background: var(--white);
+      color: var(--text-muted);
+    }
+
+    .cat-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--secondary);
+      border-radius: 7px;
+      padding: 9px 11px;
+      margin-bottom: 9px;
+      font-size: 12.5px;
+      color: var(--text);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .cat-banner a {
+      color: var(--secondary);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    /* Lista prodotti */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+    }
+
+    .prod-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 8px 10px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .prod-item:hover {
+      border-color: var(--wood);
+    }
+
+    .prod-item.is-checked {
+      background: #EDF3EA;
+      border-color: var(--primary);
+    }
+
+    .prod-item input[type="checkbox"] {
+      margin-top: 2px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .prod-name {
+      display: block;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .prod-note {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* Riepilogo selezioni */
+    .selected-box {
+      margin-top: 10px;
+      padding: 9px 10px;
+      background: var(--white);
+      border: 1px dashed var(--wood);
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .chip button {
+      border: none;
+      background: transparent;
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+
+    /* Campi testo */
+    .field-input, .field-textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .field-input:focus, .field-textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .field-textarea {
+      min-height: 68px;
+      resize: vertical;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 12px;
+    }
+
+    .error-msg {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #F9EAEA;
+      border: 1px solid var(--secondary);
+      color: var(--secondary);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .error-msg.is-visible {
+      display: block;
+    }
+
+    .actions-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn-wa-main {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 15.5px;
+      font-weight: 700;
+      text-align: center;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-wa-main:hover {
+      background: var(--primary-hover);
+    }
+
+    .secondary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .link-alt {
+      color: var(--secondary);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .btn-copy {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover {
+      border-color: var(--wood);
+    }
+
+    .footer-note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      .form-card {
+        padding: 14px 12px;
+      }
+
+      .product-grid, .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="widget-wrap">
+    <div class="form-card">
+      <div class="header-box">
+        <h2 class="header-title">Prenota e Ritira al Mercato</h2>
+        <p class="header-sub">Seleziona il mercato, spunta i prodotti e invia la richiesta su WhatsApp. Nessun pagamento online.</p>
+      </div>
+
+      <!-- STEP 1: MERCATO -->
+      <div class="step-block">
+        <div class="step-label">
+          <span class="step-num">1</span>
+          <span>In quale mercato passi a ritirare? (08:00 – 12:00)</span>
+        </div>
+        <div id="market-grid" class="market-grid" role="radiogroup" aria-label="Scegli il mercato"></div>
+      </div>
+
+      <!-- STEP 2: PRODOTTI -->
+      <div class="step-block">
+        <div class="step-label">
+          <span class="step-num">2</span>
+          <span>Scegli i prodotti da riservare</span>
+        </div>
+
+        <div id="tabs" class="tabs" role="tablist"></div>
+        <div id="cat-banner" class="cat-banner" style="display:none;"></div>
+        <div id="product-grid" class="product-grid" role="tabpanel"></div>
+
+        <div class="selected-box">
+          <span id="selected-summary">Nessun prodotto ancora selezionato (puoi anche scrivere tutto nelle note).</span>
+          <div id="chips" class="chips"></div>
+        </div>
+      </div>
+
+      <!-- STEP 3 & 4: NOME E NOTE -->
+      <div class="step-block two-col">
+        <div>
+          <label class="step-label" for="client-name">
+            <span class="step-num">3</span>
+            <span>Il tuo nome *</span>
+          </label>
+          <input id="client-name" class="field-input" type="text" placeholder="Es. Maria Rossi" autocomplete="name" />
+        </div>
+        <div>
+          <label class="step-label" for="client-notes">
+            <span class="step-num">4</span>
+            <span>Note su taglio o stagionatura (facoltativo)</span>
+          </label>
+          <textarea id="client-notes" class="field-textarea" placeholder="Es. metà formaggio al timo, marzellina al peperoncino, stagionato 180 giorni..."></textarea>
+        </div>
+      </div>
+
+      <div id="error-box" class="error-msg" role="alert"></div>
+
+      <div class="actions-box">
+        <a id="btn-wa-primario" class="btn-wa-main" href="#" target="_blank" rel="noopener noreferrer">
+          Prenota su WhatsApp · 320 887 0703
+        </a>
+
+        <div class="secondary-actions">
+          <span>
+            Secondo numero di riserva:
+            <a id="btn-wa-secondario" class="link-alt" href="#" target="_blank" rel="noopener noreferrer">WhatsApp 329 315 4460</a>
+          </span>
+          <button id="btn-copy" class="btn-copy" type="button">Copia testo messaggio</button>
+        </div>
+      </div>
+
+      <p class="footer-note">
+        Disponibilità soggetta a stagionalità artigianale: riceverai conferma diretta prima del mercato.
+      </p>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+     * BLOCCO CONFIGURAZIONE FACILE (modifica solo questo blocco)
+     * ========================================================================= */
+    const CONFIG = {
+      nomeBrand: "Forme di Stagione",
+      whatsappPrimario: "393208870703",   // 320 887 0703
+      whatsappSecondario: "393293154460", // 329 315 4460
+      mercati: [
+        { id: "roccamonfina", dow: 1, label: "Lunedì · Roccamonfina", luogo: "Piazza Nicola Amore (08:00–12:00)" },
+        { id: "venafro", dow: 3, label: "Mercoledì · Venafro", luogo: "Via Maiella (08:00–12:00)" },
+        { id: "teano", dow: 6, label: "Sabato · Teano", luogo: "Piazza Vescovato (08:00–12:00)" },
+        { id: "galluccio", dow: 0, label: "Domenica · Galluccio", luogo: "Via Mazzini (08:00–12:00)" }
+      ],
+      categorie: [
+        {
+          id: "pecora",
+          nome: "Formaggi di Pecora",
+          prodotti: [
+            { nome: "Pecorino fresco senza sale", nota: "Latte di pecora e caglio" },
+            { nome: "Pecorino primo sale", nota: "Fresco con sale" },
+            { nome: "Pecorino scamosciato", nota: "Pasta morbida ed elastica" },
+            { nome: "Pecorino stagionato (90–360 gg)", nota: "Indica nelle note la stagionatura" },
+            { nome: "Formaggio maturo al timo", nota: "Tipico di Teano, Galluccio e Roccamonfina" },
+            { nome: "Ricotta di pecora fresca", nota: "Morbida e dolce" },
+            { nome: "Marzellina (ricotta stagionata)", nota: "Naturale, timo o peperoncino" },
+            { nome: "Pecorino al peperoncino", nota: "Aromatizzato" },
+            { nome: "Pecorino al pepe nero intero", nota: "Aromatizzato" },
+            { nome: "Pecorino al finocchietto", nota: "Aromatizzato" },
+            { nome: "Pecorino alla rucola", nota: "Aromatizzato" },
+            { nome: "Pecorino alle noci", nota: "Aromatizzato" },
+            { nome: "Pecorino al pistacchio", nota: "Aromatizzato" },
+            { nome: "Pecorino al tartufo", nota: "Presente saltuariamente secondo stagione" }
+          ]
+        },
+        {
+          id: "bovino",
+          nome: "Latte Bovino",
+          prodotti: [
+            { nome: "Scamorze / Scamorzine fresche", nota: "Latte di mucca, caglio e sale" },
+            { nome: "Caciocavallo fresco (ca. 7 gg)", nota: "Dolce, ottimo anche alla piastra" },
+            { nome: "Caciocavallo semistagionato (30–60 gg)", nota: "Equilibrato e pastoso" },
+            { nome: "Caciocavallo stagionato (180+ gg)", nota: "Sapore pieno e persistente" }
+          ]
+        },
+        {
+          id: "salumi",
+          nome: "Salumi Artigianali",
+          notaProduttore: "Salumi selezionati esclusivamente dal Salumificio Antonucci di Alife (CE).",
+          linkCatalogo: "https://www.salumificioantonucci.it/?page_id=3363",
+          testoLinkCatalogo: "Guarda la pagina salumi del Salumificio Antonucci ↗",
+          prodotti: [
+            { nome: "Soppressata stagionata", nota: "Salumificio Antonucci · Alife" },
+            { nome: "Salsiccia stagionata (dolce o piccante)", nota: "Specifica gusto nelle note" },
+            { nome: "Salame tipo Napoli / Paesano", nota: "Salumificio Antonucci · Alife" },
+            { nome: "Capocollo stagionato", nota: "Taglio intero o fetta" },
+            { nome: "Pancetta tesa o arrotolata", nota: "Dolce o piccante" },
+            { nome: "Guanciale stagionato", nota: "Per tagliere o cucina" },
+            { nome: "Filone / Lonzardo stagionato", nota: "Salumificio Antonucci · Alife" },
+            { nome: "Altro salume Antonucci (indica nelle note)", nota: "Vedi catalogo ufficiale" }
+          ]
+        }
+      ]
+    };
+
+    (function initBookingWidget() {
+      const state = {
+        selectedMarketId: CONFIG.mercati[0].id,
+        activeTabId: CONFIG.categorie[0].id,
+        selectedProducts: []
+      };
+
+      // Pre-seleziona il prossimo mercato più vicino rispetto a oggi
+      (function pickNextMarket() {
+        const now = new Date();
+        const dow = now.getDay();
+        const hour = now.getHours() + now.getMinutes() / 60;
+        let best = CONFIG.mercati[0];
+        let bestDiff = 99;
+
+        CONFIG.mercati.forEach(function (m) {
+          let diff = (m.dow - dow + 7) % 7;
+          if (diff === 0 && hour >= 12) diff = 7;
+          if (diff < bestDiff) {
+            bestDiff = diff;
+            best = m;
+          }
+        });
+        state.selectedMarketId = best.id;
+      })();
+
+      const marketGrid = document.getElementById("market-grid");
+      const tabsEl = document.getElementById("tabs");
+      const catBannerEl = document.getElementById("cat-banner");
+      const productGrid = document.getElementById("product-grid");
+      const summaryEl = document.getElementById("selected-summary");
+      const chipsEl = document.getElementById("chips");
+      const nameInput = document.getElementById("client-name");
+      const notesInput = document.getElementById("client-notes");
+      const errorBox = document.getElementById("error-box");
+      const btnMain = document.getElementById("btn-wa-primario");
+      const btnAlt = document.getElementById("btn-wa-secondario");
+      const btnCopy = document.getElementById("btn-copy");
+
+      function getSelectedMarket() {
+        return CONFIG.mercati.find(m => m.id === state.selectedMarketId) || CONFIG.mercati[0];
+      }
+
+      function buildMessage() {
+        const market = getSelectedMarket();
+        const name = nameInput.value.trim() || "[Nome]";
+        const notes = notesInput.value.trim();
+
+        const lines = [
+          "Ciao " + CONFIG.nomeBrand + ", vorrei prenotare per il ritiro al banco:",
+          "",
+          "• Mercato: " + market.label + " (" + market.luogo + ")",
+          "• Nome: " + name,
+          "• Prodotti scelti:"
+        ];
+
+        if (state.selectedProducts.length > 0) {
+          state.selectedProducts.forEach(function (p) {
+            lines.push("  - " + p);
+          });
+        } else {
+          lines.push("  - (indicati nelle note)");
+        }
+
+        if (notes) {
+          lines.push("• Note su pezzatura / stagionatura: " + notes);
+        }
+
+        lines.push("");
+        lines.push("Attendo vostra conferma per il ritiro. Grazie!");
+        return lines.join("\n");
+      }
+
+      function updateLinks() {
+        const encoded = encodeURIComponent(buildMessage());
+        btnMain.href = "https://wa.me/" + CONFIG.whatsappPrimario + "?text=" + encoded;
+        btnAlt.href = "https://wa.me/" + CONFIG.whatsappSecondario + "?text=" + encoded;
+      }
+
+      function validateForm() {
+        const name = nameInput.value.trim();
+        const notes = notesInput.value.trim();
+
+        if (!name) {
+          errorBox.textContent = "Inserisci il tuo nome prima di aprire WhatsApp, così sappiamo a chi intestare la busta.";
+          errorBox.classList.add("is-visible");
+          nameInput.focus();
+          return false;
+        }
+        if (state.selectedProducts.length === 0 && !notes) {
+          errorBox.textContent = "Seleziona almeno un prodotto oppure scrivi nelle note cosa vuoi prenotare.";
+          errorBox.classList.add("is-visible");
+          return false;
+        }
+
+        errorBox.classList.remove("is-visible");
+        return true;
+      }
+
+      function renderMarkets() {
+        marketGrid.innerHTML = "";
+        CONFIG.mercati.forEach(function (m) {
+          const parts = m.label.split(" · ");
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "market-btn" + (m.id === state.selectedMarketId ? " is-selected" : "");
+          btn.setAttribute("role", "radio");
+          btn.setAttribute("aria-checked", m.id === state.selectedMarketId ? "true" : "false");
+
+          btn.innerHTML =
+            '<span class="m-day">' + parts[0] + "</span>" +
+            '<span class="m-city">' + (parts[1] || m.label) + "</span>" +
+            '<span class="m-place">' + m.luogo + "</span>";
+
+          btn.addEventListener("click", function () {
+            state.selectedMarketId = m.id;
+            renderMarkets();
+            updateLinks();
+          });
+          marketGrid.appendChild(btn);
+        });
+      }
+
+      function countSelectedInCategory(cat) {
+        return cat.prodotti.filter(p => state.selectedProducts.indexOf(p.nome) !== -1).length;
+      }
+
+      function renderTabs() {
+        tabsEl.innerHTML = "";
+        CONFIG.categorie.forEach(function (cat) {
+          const count = countSelectedInCategory(cat);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.role = "tab";
+          btn.className = "tab-btn" +
+            (cat.id === "salumi" ? " is-salumi" : "") +
+            (cat.id === state.activeTabId ? " is-active" : "");
+          btn.innerHTML = "<span>" + cat.nome + "</span>" +
+            (count > 0 ? '<span class="tab-count">' + count + "</span>" : "");
+          btn.addEventListener("click", function () {
+            state.activeTabId = cat.id;
+            renderTabs();
+            renderProducts();
+          });
+          tabsEl.appendChild(btn);
+        });
+      }
+
+      function toggleProduct(nome) {
+        const idx = state.selectedProducts.indexOf(nome);
+        if (idx === -1) {
+          state.selectedProducts.push(nome);
+        } else {
+          state.selectedProducts.splice(idx, 1);
+        }
+        errorBox.classList.remove("is-visible");
+        renderTabs();
+        renderProducts();
+        renderChips();
+        updateLinks();
+      }
+
+      function renderProducts() {
+        productGrid.innerHTML = "";
+        const cat = CONFIG.categorie.find(c => c.id === state.activeTabId) || CONFIG.categorie[0];
+
+        if (cat.notaProduttore || cat.linkCatalogo) {
+          catBannerEl.innerHTML = "";
+          const spanNote = document.createElement("span");
+          spanNote.textContent = cat.notaProduttore || "";
+          catBannerEl.appendChild(spanNote);
+          if (cat.linkCatalogo) {
+            const linkEl = document.createElement("a");
+            linkEl.href = cat.linkCatalogo;
+            linkEl.target = "_blank";
+            linkEl.rel = "noopener noreferrer";
+            linkEl.textContent = cat.testoLinkCatalogo || "Apri catalogo ↗";
+            catBannerEl.appendChild(linkEl);
+          }
+          catBannerEl.style.display = "flex";
+        } else {
+          catBannerEl.style.display = "none";
+          catBannerEl.innerHTML = "";
+        }
+
+        cat.prodotti.forEach(function (prod) {
+          const checked = state.selectedProducts.indexOf(prod.nome) !== -1;
+          const label = document.createElement("label");
+          label.className = "prod-item" + (checked ? " is-checked" : "");
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = checked;
+          cb.addEventListener("change", function () {
+            toggleProduct(prod.nome);
+          });
+
+          const textWrap = document.createElement("span");
+          const nameSpan = document.createElement("span");
+          nameSpan.className = "prod-name";
+          nameSpan.textContent = prod.nome;
+
+          const noteSpan = document.createElement("span");
+          noteSpan.className = "prod-note";
+          noteSpan.textContent = prod.nota;
+
+          textWrap.appendChild(nameSpan);
+          textWrap.appendChild(noteSpan);
+          label.appendChild(cb);
+          label.appendChild(textWrap);
+          productGrid.appendChild(label);
+        });
+      }
+
+      function renderChips() {
+        chipsEl.innerHTML = "";
+        if (state.selectedProducts.length === 0) {
+          summaryEl.textContent = "Nessun prodotto ancora selezionato (puoi anche scrivere tutto nelle note).";
+          return;
+        }
+        summaryEl.textContent = "Prodotti selezionati (" + state.selectedProducts.length + "):";
+        state.selectedProducts.forEach(function (nome) {
+          const chip = document.createElement("span");
+          chip.className = "chip";
+          const txt = document.createElement("span");
+          txt.textContent = nome;
+          const rem = document.createElement("button");
+          rem.type = "button";
+          rem.setAttribute("aria-label", "Rimuovi " + nome);
+          rem.textContent = "×";
+          rem.addEventListener("click", function () {
+            toggleProduct(nome);
+          });
+          chip.appendChild(txt);
+          chip.appendChild(rem);
+          chipsEl.appendChild(chip);
+        });
+      }
+
+      [btnMain, btnAlt].forEach(function (anchor) {
+        anchor.addEventListener("click", function (e) {
+          updateLinks();
+          if (!validateForm()) {
+            e.preventDefault();
+          }
+        });
+      });
+
+      nameInput.addEventListener("input", function () {
+        errorBox.classList.remove("is-visible");
+        updateLinks();
+      });
+      notesInput.addEventListener("input", function () {
+        errorBox.classList.remove("is-visible");
+        updateLinks();
+      });
+
+      btnCopy.addEventListener("click", function () {
+        if (!validateForm()) return;
+        const msg = buildMessage();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).then(function () {
+            btnCopy.textContent = "Messaggio copiato!";
+            setTimeout(function () { btnCopy.textContent = "Copia testo messaggio"; }, 2200);
+          });
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = msg;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          btnCopy.textContent = "Messaggio copiato!";
+          setTimeout(function () { btnCopy.textContent = "Copia testo messaggio"; }, 2200);
+        }
+      });
+
+      renderMarkets();
+      renderTabs();
+      renderProducts();
+      renderChips();
+      updateLinks();
+    })();
+  </script>
+</body>
+</html>

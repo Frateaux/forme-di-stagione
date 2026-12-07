@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forme di Stagione — Formaggi e Salumi Artigianali</title>
+  <style>
+    :root {
+      --bg: #FAF8F5;
+      --bg-alt: #F2EDE4;
+      --white: #FFFFFF;
+      --text: #2C2A29;
+      --muted: #6B5E53;
+      --wood: #8C7A6B;
+      --border: #DDD3C6;
+      --primary: #4F6347;
+      --primary-hover: #3E4F37;
+      --secondary: #8B3A3A;
+      --secondary-hover: #712E2E;
+      --radius: 10px;
+      --max-w: 1040px;
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      scroll-behavior: smooth;
+    }
+
+    a { color: inherit; }
+
+    /* Barra discreta */
+    .preview-strip {
+      background: #2C2A29;
+      color: #FAF8F5;
+      font-size: 12px;
+      text-align: center;
+      padding: 6px 12px;
+    }
+
+    /* Header & Navigazione */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 248, 245, 0.96);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-link {
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .brand-tag {
+      font-size: 11.5px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+
+    .nav-item { position: relative; }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      padding: 8px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-btn:hover, .nav-btn.is-active {
+      background: var(--bg-alt);
+      color: var(--primary);
+    }
+
+    .nav-btn.is-cta {
+      background: var(--primary);
+      color: #FFFFFF;
+      margin-left: 4px;
+    }
+
+    .nav-btn.is-cta:hover {
+      background: var(--primary-hover);
+      color: #FFFFFF;
+    }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 230px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      box-shadow: 0 8px 24px rgba(44, 42, 41, 0.1);
+      padding: 6px;
+      z-index: 60;
+    }
+
+    .nav-item:hover .dropdown,
+    .nav-item.open-dd .dropdown {
+      display: block;
+    }
+
+    .dd-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .dd-btn:hover {
+      background: var(--bg-alt);
+      color: var(--primary);
+    }
+
+    /* Sezioni */
+    .page-view { display: none; }
+    .page-view.is-active { display: block; }
+
+    .sec { padding: 38px 18px; }
+    .sec-1 { background: var(--bg); }
+    .sec-2 { background: var(--bg-alt); }
+    .sec-3 { background: var(--primary); color: #FFFFFF; }
+
+    .wrap { max-width: var(--max-w); margin: 0 auto; }
+
+    .h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 4vw, 40px);
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 3vw, 29px);
+      line-height: 1.25;
+      margin-bottom: 10px;
+    }
+
+    .h3 {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .lead {
+      font-size: 16.5px;
+      color: var(--muted);
+      max-width: 740px;
+    }
+
+    .sec-3 .lead { color: rgba(255,255,255,0.92); }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary { background: var(--primary); color: #FFFFFF; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+
+    .btn-secondary { background: var(--secondary); color: #FFFFFF; border-color: var(--secondary); }
+    .btn-secondary:hover { background: var(--secondary-hover); border-color: var(--secondary-hover); }
+
+    .btn-outline { background: transparent; color: var(--primary); border-color: var(--primary); }
+    .btn-outline:hover { background: #E9EFE6; }
+
+    .btn-white { background: #FFFFFF; color: var(--primary); border-color: #FFFFFF; }
+    .btn-white:hover { background: var(--bg-alt); }
+
+    /* Fotografie */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    .media-fig {
+      margin: 0;
+      width: 100%;
+    }
+
+    .media-img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+    }
+
+    .media-img.is-hero {
+      aspect-ratio: 16 / 9;
+      box-shadow: 0 6px 20px rgba(44, 42, 41, 0.08);
+    }
+
+    .media-cap {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 5px;
+      text-align: right;
+    }
+
+    .card-thumb {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      background: var(--bg-alt);
+    }
+
+    /* Grid cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card p { font-size: 14.5px; color: var(--text); }
+
+    .card-meta {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .card-meta.is-salumi { color: var(--secondary); }
+
+    /* Box Rosa & Banner */
+    .split-rosa {
+      display: grid;
+      grid-template-columns: 0.85fr 1.35fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .producer-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--secondary);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Schede Prodotto */
+    .prod-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .prod-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .prod-status {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 10px;
+    }
+
+    .badge {
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .prod-detail-line {
+      font-size: 14px;
+      margin-top: 7px;
+      color: var(--text);
+    }
+
+    .prod-detail-line strong { color: var(--muted); }
+
+    /* Iframe widget */
+    .widget-frame {
+      width: 100%;
+      border: none;
+      display: block;
+      margin-top: 14px;
+      background: transparent;
+    }
+
+    /* Info boxes */
+    .note-box {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--wood);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-top: 18px;
+      font-size: 14.5px;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: #2C2A29;
+      color: #FAF8F5;
+      padding: 26px 18px;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .footer-muted {
+      color: #D5CCC0;
+      font-size: 12.5px;
+    }
+
+    @media (max-width: 780px) {
+      .menu-toggle { display: inline-block; }
+
+      .nav-list {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        padding-top: 10px;
+      }
+
+      .nav-list.is-open { display: flex; }
+      .nav-inner { flex-wrap: wrap; }
+
+      .dropdown {
+        position: static;
+        box-shadow: none;
+        border: none;
+        background: var(--bg-alt);
+        margin-top: 4px;
+      }
+
+      .hero-grid, .grid-3, .grid-2, .split-rosa, .prod-card {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="preview-strip">
+    <strong>Forme di Stagione</strong> · Sito completo con immagini illustrative e widget pronti per Google Sites
+  </div>
+
+  <header class="site-header">
+    <div class="nav-inner">
+      <a class="brand-link" href="#home" data-page="home">
+        <span class="brand-name">Forme di Stagione</span>
+        <span class="brand-tag">sites.google.com/view/formedistagione</span>
+      </a>
+
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu ☰</button>
+
+      <ul id="nav-list" class="nav-list">
+        <li class="nav-item"><button class="nav-btn is-active" data-page="home" type="button">Home</button></li>
+        <li class="nav-item" id="dd-prodotti">
+          <button class="nav-btn" data-page="prodotti" type="button">I Prodotti ▾</button>
+          <div class="dropdown">
+            <button class="dd-btn" data-page="prodotti" type="button">Tutte le famiglie</button>
+            <button class="dd-btn" data-page="pecora" type="button">Formaggi di Pecora</button>
+            <button class="dd-btn" data-page="bovino" type="button">Formaggi di Latte Bovino</button>
+            <button class="dd-btn" data-page="salumi" type="button">Salumi Artigianali (Antonucci)</button>
+          </div>
+        </li>
+        <li class="nav-item"><button class="nav-btn" data-page="territori" type="button">Territori e Tradizione</button></li>
+        <li class="nav-item"><button class="nav-btn" data-page="ricette" type="button">Le Ricette</button></li>
+        <li class="nav-item"><button class="nav-btn" data-page="mercati" type="button">I 4 Mercati</button></li>
+        <li class="nav-item"><button class="nav-btn is-cta" data-page="prenota" type="button">Prenota e Ritira</button></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ==================== 1. HOME ==================== -->
+    <section id="page-home" class="page-view is-active">
+      <div class="sec sec-1">
+        <div class="wrap hero-grid">
+          <div>
+            <h1 class="h1">Forme di Stagione</h1>
+            <p class="lead">
+              Formaggi di pecora, caciocavalli, scamorze, ricotte e salumi artigianali ai mercati settimanali di
+              <strong>Roccamonfina, Venafro, Teano e Galluccio</strong>.
+            </p>
+            <div class="btn-row">
+              <button class="btn btn-primary" data-page="prodotti" type="button">Scopri i Prodotti</button>
+              <button class="btn btn-outline" data-page="prenota" type="button">Prenota per il Mercato</button>
+            </div>
+          </div>
+          <figure class="media-fig">
+            <img class="media-img is-hero" src="immagini/01_hero_home.jpg" alt="Tagliere con pecorini, caciocavallo e salumi artigianali su carta da formaggi" />
+            <figcaption class="media-cap">Immagine illustrativa in attesa degli scatti reali dal banco</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="sec sec-2">
+        <div class="wrap">
+          <h2 class="h2">Dove trovarci questa settimana</h2>
+          <p class="lead">Siamo in piazza ogni settimana dalle 08:00 alle 12:00. Qui sotto vedi subito il prossimo appuntamento e la posizione su Google Maps.</p>
+          <iframe class="widget-frame" src="widgets/widget_prossimo_mercato.html" height="315" title="Widget Prossimo Mercato"></iframe>
+        </div>
+      </div>
+
+      <div class="sec sec-1">
+        <div class="wrap">
+          <h2 class="h2">Cosa portiamo al banco</h2>
+          <p class="lead">Ogni settimana scegliamo forme e stagionature che seguono la stagione naturale del latte e della lavorazione artigianale.</p>
+          <div class="grid-3">
+            <article class="card">
+              <div>
+                <img class="card-thumb" src="immagini/05_pecora_scamosciato.jpg" alt="Formaggi di pecora artigianali" loading="lazy" />
+                <div class="card-meta">Latte di Pecora</div>
+                <h3 class="h3">Formaggi di Pecora</h3>
+                <p>Pecorini da latte intero pastorizzato, caglio e sale: dal fresco senza sale e primo sale fino allo scamosciato, agli stagionati 90–360 giorni, al maturo al timo, alle varianti aromatiche e alla ricotta fresca e marzellina.</p>
+              </div>
+              <button class="btn btn-outline" data-page="pecora" type="button">Vedi i pecorini</button>
+            </article>
+
+            <article class="card">
+              <div>
+                <img class="card-thumb" src="immagini/13_bovino_caciocavallo_semistagionato.jpg" alt="Formaggi di latte bovino a pasta filata" loading="lazy" />
+                <div class="card-meta">Latte di Mucca</div>
+                <h3 class="h3">Formaggi di Latte Bovino</h3>
+                <p>Latte di mucca, caglio e sale lavorati a pasta filata: scamorze e scamorzine fresche accanto a caciocavalli freschi di 7 giorni, semistagionati da 30–60 giorni e stagionati da 180 giorni e oltre.</p>
+              </div>
+              <button class="btn btn-outline" data-page="bovino" type="button">Vedi i vaccini</button>
+            </article>
+
+            <article class="card">
+              <div>
+                <img class="card-thumb" src="immagini/15_salumi_soppressata.jpg" alt="Salumi artigianali del Salumificio Antonucci di Alife" loading="lazy" />
+                <div class="card-meta is-salumi">Salumificio Antonucci · Alife</div>
+                <h3 class="h3">Salumi Artigianali</h3>
+                <p>Salumi a stagionatura naturale selezionati esclusivamente dal <strong>Salumificio Antonucci di Alife (CE)</strong>, realtà artigianale del Matese: soppressate, salsicce, salami, capocolli e tagli stagionati.</p>
+              </div>
+              <button class="btn btn-secondary" data-page="salumi" type="button">Vedi i salumi</button>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec sec-2">
+        <div class="wrap split-rosa">
+          <figure class="media-fig">
+            <img class="media-img" src="immagini/07_pecora_maturo_timo.jpg" alt="Formaggio maturo al timo selezionato al taglio" loading="lazy" />
+            <figcaption class="media-cap">Immagine illustrativa</figcaption>
+          </figure>
+          <div>
+            <h2 class="h2">La selezione di Rosa</h2>
+            <p>
+              Ogni forma che arriva sul banco viene scelta guardando la stagionatura reale, la consistenza della pasta e il profumo al taglio. Non portiamo tutto tutto l'anno nello stesso modo: quando una lavorazione è al punto giusto la consigliamo, altrimenti aspettiamo la settimana successiva. Al banco siamo sempre pronti a suggerire la stagionatura adatta al piatto che hai in mente.
+            </p>
+            <div class="btn-row">
+              <button class="btn btn-outline" data-page="territori" type="button">Scopri territori e lavorazioni →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec sec-1">
+        <div class="wrap">
+          <h2 class="h2">Idee semplici per la cucina di casa</h2>
+          <p class="lead">Tre spunti veloci per portare in tavola i formaggi e i salumi del banco, senza ricette complicate.</p>
+          <div class="grid-3">
+            <article class="card">
+              <div>
+                <img class="card-thumb" src="immagini/03_pecora_fresco_senza_sale.jpg" alt="Pecorino fresco senza sale" loading="lazy" />
+                <div class="card-meta">Pecorino fresco senza sale</div>
+                <h3 class="h3">Crostini caldi con miele di castagno e noci</h3>
+                <p>Pane caldo, fette morbide di pecorino dolce senza sale, un filo di miele di castagno e gherigli di noce. Pronto in dieci minuti.</p>
+              </div>
+            </article>
+            <article class="card">
+              <div>
+                <img class="card-thumb" src="immagini/05_pecora_scamosciato.jpg" alt="Pecorino scamosciato" loading="lazy" />
+                <div class="card-meta">Pecorino scamosciato</div>
+                <h3 class="h3">Mezze maniche cremosissime e pepe</h3>
+                <p>La pasta elastica dello scamosciato si scioglie con poca acqua di cottura creando una crema dolce e avvolgente.</p>
+              </div>
+            </article>
+            <article class="card">
+              <div>
+                <img class="card-thumb" src="immagini/12_bovino_caciocavallo_fresco_7gg.jpg" alt="Caciocavallo fresco di 7 giorni" loading="lazy" />
+                <div class="card-meta">Caciocavallo fresco (7 gg)</div>
+                <h3 class="h3">Caciocavallo alla piastra con erbe</h3>
+                <p>Fette spesse scottate un minuto per lato su piastra ben calda, da servire subito con origano o timo fresco.</p>
+              </div>
+            </article>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" data-page="ricette" type="button">Apri tutte le ricette</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec sec-3">
+        <div class="wrap">
+          <h2 class="h2">Vuoi trovare il tuo pezzo già pronto al banco?</h2>
+          <p class="lead">Scegli i formaggi o i salumi dal sito, invia la richiesta su WhatsApp e passa a ritirare al tuo mercato settimanale tra le 08:00 e le 12:00 senza attese.</p>
+          <div class="btn-row">
+            <button class="btn btn-white" data-page="prenota" type="button">Prenota ora per il prossimo mercato</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. I PRODOTTI (INDICE) ==================== -->
+    <section id="page-prodotti" class="page-view">
+      <div class="sec sec-1">
+        <div class="wrap">
+          <h1 class="h1">I Nostri Prodotti</h1>
+          <p class="lead">
+            Tutti i formaggi e i salumi che portiamo nei mercati di Roccamonfina, Venafro, Teano e Galluccio nascono da lavorazioni artigianali e seguono i ritmi della stagione. Per questo alcune stagionature o varianti aromatiche si alternano nel corso dell'anno.
+          </p>
+          <div class="note-box">
+            Puoi prenotare qualsiasi referenza per il mercato della settimana inviando un messaggio rapido su WhatsApp: se desideri una pezzatura specifica o una stagionatura più dolce o più saporita, ti basta indicarlo nelle note.
+          </div>
+        </div>
+      </div>
+
+      <div class="sec sec-2">
+        <div class="wrap">
+          <div class="grid-3">
+            <article class="card">
+              <div>
+                <img class="card-thumb" src="immagini/05_pecora_scamosciato.jpg" alt="Formaggi di Pecora" loading="lazy" />
+                <div class="card-meta">8 Schede</div>
+                <h3 class="h3">Formaggi di Pecora</h3>
+                <p>Latte intero di pecora pastorizzato, caglio e sale: dal fresco senza sale allo stagionato 360 giorni, maturo al timo, aromatizzati, ricotta e marzellina.</p>
+              </div>
+              <button class="btn btn-primary" data-page="pecora" type="button">Apri Formaggi di Pecora</button>
+            </article>
+            <article class="card">
+              <div>
+                <img class="card-thumb" src="immagini/13_bovino_caciocavallo_semistagionato.jpg" alt="Formaggi di Latte Bovino" loading="lazy" />
+                <div class="card-meta">4 Schede</div>
+                <h3 class="h3">Formaggi di Latte Bovino</h3>
+                <p>Latte di mucca, caglio e sale: scamorze e scamorzine fresche, caciocavalli freschi (7 gg), semistagionati (30–60 gg) e stagionati (180+ gg).</p>
+              </div>
+              <button class="btn btn-primary" data-page="bovino" type="button">Apri Latte Bovino</button>
+            </article>
+            <article class="card">
+              <div>
+                <img class="card-thumb" src="immagini/15_salumi_soppressata.jpg" alt="Salumi Artigianali Antonucci" loading="lazy" />
+                <div class="card-meta is-salumi">Salumificio Antonucci · Alife</div>
+                <h3 class="h3">Salumi Artigianali</h3>
+                <p>Esclusivamente dal Salumificio Antonucci di Alife (CE): soppressata, salsiccia dolce e piccante, salame tipo Napoli, capocollo, pancetta, guanciale e filone.</p>
+              </div>
+              <button class="btn btn-secondary" data-page="salumi" type="button">Apri Salumi Artigianali</button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2a. FORMAGGI DI PECORA ==================== -->
+    <section id="page-pecora" class="page-view">
+      <div class="sec sec-1">
+        <div class="wrap">
+          <div class="card-meta">Catalogo · Latte Intero di Pecora Pastorizzato</div>
+          <h1 class="h1">Formaggi di Pecora</h1>
+          <p class="lead">
+            Ottenuti da <strong>latte intero di pecora pastorizzato, caglio e sale</strong>: dal fresco senza sale al primo sale, allo scamosciato, agli stagionati da 90 a 360 giorni, al tipico formaggio maturo al timo delle nostre zone, alle varianti aromatizzate e alla ricotta fresca e marzellina.
+          </p>
+        </div>
+      </div>
+      <div class="sec sec-2">
+        <div class="wrap">
+          <div id="list-pecora" class="prod-list"></div>
+          <div class="btn-row">
+            <button class="btn btn-outline" data-page="bovino" type="button">Vai a Latte Bovino →</button>
+            <button class="btn btn-outline" data-page="salumi" type="button">Vai a Salumi Artigianali →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2b. FORMAGGI DI LATTE BOVINO ==================== -->
+    <section id="page-bovino" class="page-view">
+      <div class="sec sec-1">
+        <div class="wrap">
+          <div class="card-meta">Catalogo · Latte di Mucca, Caglio e Sale</div>
+          <h1 class="h1">Formaggi di Latte Bovino</h1>
+          <p class="lead">
+            Pasta filata lavorata con <strong>latte di mucca, caglio e sale</strong>: scamorze e scamorzine fresche e caciocavalli seguiti dai 7 giorni fino a 30–60 e oltre 180 giorni di stagionatura.
+          </p>
+        </div>
+      </div>
+      <div class="sec sec-2">
+        <div class="wrap">
+          <div id="list-bovino" class="prod-list"></div>
+          <div class="btn-row">
+            <button class="btn btn-outline" data-page="pecora" type="button">← Torna a Formaggi di Pecora</button>
+            <button class="btn btn-outline" data-page="salumi" type="button">Vai a Salumi Artigianali →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2c. SALUMI ARTIGIANALI ==================== -->
+    <section id="page-salumi" class="page-view">
+      <div class="sec sec-1">
+        <div class="wrap">
+          <div class="card-meta is-salumi">Catalogo · Salumificio Antonucci di Alife (CE)</div>
+          <h1 class="h1">Salumi Artigianali</h1>
+          <p class="lead">
+            Tutti i salumi stagionati presenti sul banco provengono esclusivamente dal <strong>Salumificio Antonucci di Alife (CE)</strong>, azienda artigianale a conduzione familiare del territorio del Matese.
+          </p>
+          <div class="producer-box">
+            <div>
+              <strong>Catalogo completo del produttore</strong><br />
+              <span style="font-size: 13.5px; color: var(--muted);">Vuoi approfondire tutte le lavorazioni tradizionali del Salumificio Antonucci?</span>
+            </div>
+            <a class="btn btn-secondary" href="https://www.salumificioantonucci.it/?page_id=3363" target="_blank" rel="noopener noreferrer">
+              Scopri tutti i salumi sul sito Antonucci ↗
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="sec sec-2">
+        <div class="wrap">
+          <div id="list-salumi" class="prod-list"></div>
+          <div class="btn-row">
+            <button class="btn btn-outline" data-page="pecora" type="button">← Formaggi di Pecora</button>
+            <button class="btn btn-outline" data-page="bovino" type="button">Formaggi di Latte Bovino →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. TERRITORI E TRADIZIONE ==================== -->
+    <section id="page-territori" class="page-view">
+      <div class="sec sec-1">
+        <div class="wrap">
+          <h1 class="h1">Territori e Tradizione</h1>
+          <p class="lead">Il legame tra i nostri mercati, i pascoli tra Alto Casertano e Molise e il tempo giusto di ogni lavorazione.</p>
+        </div>
+      </div>
+
+      <div class="sec sec-2">
+        <div class="wrap">
+          <h2 class="h2">Tra Alto Casertano, Roccamonfina e Molise</h2>
+          <p style="margin-bottom: 12px;">
+            I quattro mercati che raggiungiamo ogni settimana — Roccamonfina, Venafro, Teano e Galluccio — disegnano un territorio di colline vulcaniche, castagneti, pascoli e piccoli paesi legati da una stessa cultura contadina. Qui il formaggio non è un prodotto standard uguale tutto l'anno: cambia con la stagione, con la cantina di riposo e con la mano di chi lavora la cagliata.
+          </p>
+          <p>
+            Proprio nelle zone di <strong>Teano, Galluccio e Roccamonfina</strong> affonda le radici una delle lavorazioni più caratteristiche del nostro banco: il <strong>formaggio maturo di pecora aromatizzato con timo</strong>, insieme alla <strong>ricotta stagionata di forma allungata</strong> conosciuta come <strong>marzellina</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="sec sec-1">
+        <div class="wrap">
+          <h2 class="h2">I segreti delle lavorazioni</h2>
+          <div class="grid-3">
+            <article class="card">
+              <div>
+                <h3 class="h3">Dal fresco senza sale ai 360 giorni</h3>
+                <p>Con gli stessi tre elementi — latte intero di pecora pastorizzato, caglio e sale — il tempo cambia tutto: dolcezza lattica nel fresco senza sale, equilibrio nel primo sale, pasta morbida ed elastica nello scamosciato e carattere pieno dagli 90 fino ai 360 giorni.</p>
+              </div>
+            </article>
+            <article class="card">
+              <div>
+                <h3 class="h3">Pasta filata vaccina</h3>
+                <p>Da latte di mucca, caglio e sale nascono scamorze e scamorzine fresche e caciocavalli seguiti nel tempo: teneri e adatti alla piastra a 7 giorni, pastosi tra 30 e 60 giorni, paglierini e intensi oltre i 180 giorni.</p>
+              </div>
+            </article>
+            <article class="card">
+              <div>
+                <h3 class="h3">Salumi del Matese (Alife)</h3>
+                <p>I salumi al banco sono esclusivamente del <strong>Salumificio Antonucci di Alife (CE)</strong>, nel territorio del Matese: lavorazioni lente, tagli scelti, budello naturale e asciugatura graduale senza forzature.</p>
+              </div>
+              <a class="btn btn-outline" href="https://www.salumificioantonucci.it/?page_id=3363" target="_blank" rel="noopener noreferrer">Sito Salumificio Antonucci ↗</a>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec sec-2">
+        <div class="wrap split-rosa">
+          <figure class="media-fig">
+            <img class="media-img" src="immagini/08_pecora_aromatizzati.jpg" alt="Selezione di pecorini aromatizzati artigianali" loading="lazy" />
+            <figcaption class="media-cap">Immagine illustrativa</figcaption>
+          </figure>
+          <div>
+            <h2 class="h2">Il lavoro al banco, settimana dopo settimana</h2>
+            <p style="margin-bottom: 10px;">
+              Chi viene al mercato cerca prima di tutto fiducia: sapere cosa mette in tavola e trovare qualcuno che conosca davvero ciò che vende. Il nostro lavoro comincia prima di aprire il banco alle otto: scegliamo le forme alla giusta maturazione e lasciamo riposare ancora ciò che non è pronto per il taglio.
+            </p>
+            <p>
+              Al banco preferiamo consigliare una mezza forma diversa dal solito, se in quella settimana è al suo meglio, piuttosto che vendere qualcosa fuori tempo.
+            </p>
+            <div class="btn-row">
+              <button class="btn btn-primary" data-page="prodotti" type="button">Esplora i Prodotti</button>
+              <button class="btn btn-outline" data-page="mercati" type="button">Vedi giorni e piazze</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. LE RICETTE ==================== -->
+    <section id="page-ricette" class="page-view">
+      <div class="sec sec-1">
+        <div class="wrap">
+          <h1 class="h1">Le Ricette del Banco</h1>
+          <p class="lead">Piatti semplici, di casa e veloci da preparare, pensati attorno ai nostri pecorini, caciocavalli, ricotte e salumi. Filtra per prodotto del banco, proponi la tua ricetta o lascia un voto a stelle.</p>
+        </div>
+      </div>
+      <div class="sec sec-2">
+        <div class="wrap">
+          <iframe class="widget-frame" src="widgets/widget_ricettario.html" height="1140" title="Widget Ricettario Interattivo"></iframe>
+          <div class="note-box">
+            <strong>Un consiglio su misura al banco:</strong> vuoi sostituire lo stagionato con il formaggio maturo al timo o usare la marzellina al peperoncino? Chiedicelo al mercato o su WhatsApp prima di passare.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. I 4 MERCATI ==================== -->
+    <section id="page-mercati" class="page-view">
+      <div class="sec sec-1">
+        <div class="wrap">
+          <h1 class="h1">I 4 Mercati Settimanali</h1>
+          <p class="lead">Ci trovi in piazza quattro mattine a settimana, sempre dalle <strong>08:00 alle 12:00</strong>.</p>
+          <iframe class="widget-frame" src="widgets/widget_prossimo_mercato.html" height="315" title="Widget Prossimo Mercato"></iframe>
+        </div>
+      </div>
+
+      <div class="sec sec-2">
+        <div class="wrap">
+          <h2 class="h2">Calendario e Posizioni Esatte</h2>
+          <div class="grid-2">
+            <article class="card">
+              <div>
+                <div class="card-meta">Ogni Lunedì · 08:00 – 12:00</div>
+                <h3 class="h3">Roccamonfina (CE)</h3>
+                <p><strong>Luogo:</strong> Piazza Nicola Amore, Roccamonfina</p>
+              </div>
+              <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Piazza+Nicola+Amore,+Roccamonfina+CE" target="_blank" rel="noopener noreferrer">Apri su Google Maps ↗</a>
+            </article>
+            <article class="card">
+              <div>
+                <div class="card-meta">Ogni Mercoledì · 08:00 – 12:00</div>
+                <h3 class="h3">Venafro (IS)</h3>
+                <p><strong>Luogo:</strong> Via Maiella, Venafro</p>
+              </div>
+              <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Via+Maiella,+Venafro+IS" target="_blank" rel="noopener noreferrer">Apri su Google Maps ↗</a>
+            </article>
+            <article class="card">
+              <div>
+                <div class="card-meta">Ogni Sabato · 08:00 – 12:00</div>
+                <h3 class="h3">Teano (CE)</h3>
+                <p><strong>Luogo:</strong> Piazza Vescovato, Teano</p>
+              </div>
+              <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Piazza+Vescovato,+Teano+CE" target="_blank" rel="noopener noreferrer">Apri su Google Maps ↗</a>
+            </article>
+            <article class="card">
+              <div>
+                <div class="card-meta">Ogni Domenica · 08:00 – 12:00</div>
+                <h3 class="h3">Galluccio (CE)</h3>
+                <p><strong>Luogo:</strong> Via Mazzini, Galluccio</p>
+              </div>
+              <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Via+Mazzini,+Galluccio+CE" target="_blank" rel="noopener noreferrer">Apri su Google Maps ↗</a>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec sec-1">
+        <div class="wrap grid-2">
+          <div class="note-box" style="margin-top:0;">
+            <strong>Come trovarci in piazza:</strong><br />
+            Siamo tra i banchi alimentari della piazza: se è la prima volta che passi o non ci individui subito, scrivici su WhatsApp o chiamaci al <strong>320 887 0703</strong> e ti diamo subito il punto preciso.
+          </div>
+          <div class="note-box" style="margin-top:0;">
+            <strong>Ritiro prenotazioni:</strong><br />
+            Quando arrivi al banco ti basta dire il tuo nome: la tua busta è già preparata con cura e conservata al fresco, senza attese.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. PRENOTA E RITIRA ==================== -->
+    <section id="page-prenota" class="page-view">
+      <div class="sec sec-1">
+        <div class="wrap">
+          <h1 class="h1">Prenota e Ritira al Mercato</h1>
+          <p class="lead">Scegli con calma da casa, scrivici su WhatsApp e ritira direttamente al banco senza attese. Nessuna registrazione e nessun pagamento online.</p>
+          <div class="grid-3">
+            <div class="card"><div><div class="card-meta">1. Scegli</div><p>Seleziona il mercato della settimana e spunta formaggi e salumi nel modulo qui sotto.</p></div></div>
+            <div class="card"><div><div class="card-meta">2. Invia su WhatsApp</div><p>Inserisci il nome (e eventuali note su taglio o stagionatura): il testo si prepara in automatico.</p></div></div>
+            <div class="card"><div><div class="card-meta">3. Ritira al banco</div><p>Ricevi conferma su WhatsApp e passa al mercato tra le 08:00 e le 12:00 a ritirare la busta pronta.</p></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec sec-2">
+        <div class="wrap">
+          <iframe class="widget-frame" src="widgets/widget_prenota_whatsapp.html" height="920" title="Widget Prenotazione Rapida WhatsApp"></iframe>
+
+          <div class="note-box">
+            <strong>Contatti diretti di riserva:</strong><br />
+            WhatsApp / Telefono principale: <a href="tel:+393208870703"><strong>320 887 0703</strong></a> (<a href="https://wa.me/393208870703" target="_blank" rel="noopener noreferrer">Apri chat WhatsApp</a>) ·
+            Secondario: <a href="tel:+393293154460"><strong>329 315 4460</strong></a> (<a href="https://wa.me/393293154460" target="_blank" rel="noopener noreferrer">Apri chat WhatsApp</a>)<br />
+            <span style="color: var(--muted);">Consiglio pratico: per permetterci di preparare tutto al meglio, invia la prenotazione preferibilmente entro la sera prima del mercato.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <strong>Forme di Stagione · Formaggi artigianali di pecora, latticini vaccini e salumi del Salumificio Antonucci (Alife)</strong>
+      <span>Mercati (08:00 – 12:00): Lunedì Roccamonfina (P.zza N. Amore) · Mercoledì Venafro (Via Maiella) · Sabato Teano (P.zza Vescovato) · Domenica Galluccio (Via Mazzini)</span>
+      <span>Prenotazioni WhatsApp: 320 887 0703 · 329 315 4460</span>
+      <span class="footer-muted">Prodotti artigianali soggetti a stagionalità. Vetrina informativa con prenotazione diretta per il ritiro al banco. Immagini illustrative in attesa degli scatti reali dal banco.</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const CATALOG = {
+        pecora: [
+          {
+            nome: "Pecorino Fresco Senza Sale",
+            img: "immagini/03_pecora_fresco_senza_sale.jpg",
+            badges: ["Latte intero di pecora pastorizzato", "Fresco", "Intensità: Delicato"],
+            ingredienti: "Latte intero di pecora pastorizzato, caglio (senza sale).",
+            desc: "Pasta bianchissima, tenera e leggermente umida. Profumo pulito di latte caldo e gusto dolce privo di sapidità.",
+            cons: "In carta per formaggi sul ripiano più fresco del frigo per 3–4 giorni; togliere 15 minuti prima del taglio.",
+            abb: "Pane casereccio tiepido, miele di castagno, noci fresche.",
+            ricetta: "Crostini caldi con Pecorino Fresco Senza Sale, miele e noci"
+          },
+          {
+            nome: "Pecorino Primo Sale",
+            img: "immagini/04_pecora_primo_sale.jpg",
+            badges: ["Latte intero di pecora pastorizzato", "Fresco (primi giorni)", "Intensità: Delicato"],
+            ingredienti: "Latte intero di pecora pastorizzato, caglio, sale.",
+            desc: "Pasta candida, compatta ma cedevole al taglio; la salatura leggera sostiene la dolcezza naturale del latte ovino.",
+            cons: "In carta alimentare nel ripiano centrale del frigo; gustare entro 5–6 giorni.",
+            abb: "Olive nere, pomodori di stagione con olio nuovo, fave fresche.",
+            ricetta: "Torta salata campagnola con Ricotta Fresca e Primo Sale"
+          },
+          {
+            nome: "Pecorino Scamosciato",
+            img: "immagini/05_pecora_scamosciato.jpg",
+            badges: ["Latte intero di pecora pastorizzato", "Stagionatura intermedia", "Intensità: Equilibrato"],
+            ingredienti: "Latte intero di pecora pastorizzato, caglio, sale.",
+            desc: "Ponte tra fresco e stagionato: pasta elastica e fondente al tatto, sapore rotondo, burroso e mai pungente.",
+            cons: "Avvolto in carta traspirante (mai pellicola); 20–30 minuti a temperatura ambiente prima di servire.",
+            abb: "Pere mature, confettura di fichi, capocollo o prosciutto crudo.",
+            ricetta: "Mezze maniche cremosissime con Pecorino Scamosciato"
+          },
+          {
+            nome: "Pecorino Stagionato (90 – 360 giorni)",
+            img: "immagini/06_pecora_stagionato_90_360.jpg",
+            badges: ["Latte intero di pecora pastorizzato", "Da 90 a 360 giorni", "Intensità: Deciso"],
+            ingredienti: "Latte intero di pecora pastorizzato, caglio, sale.",
+            desc: "Intorno ai 90–120 giorni è sodo e pastoso; verso i 240–360 giorni diventa granuloso, friabile, sapido e ricco di profumi.",
+            cons: "Carta da formaggi o panno di cotone nel cassetto verdure; ambientare 30–40 minuti prima del taglio.",
+            abb: "Miele di castagno, noci, salumi stagionati Antonucci.",
+            ricetta: "Spaghetti cacio e pepe di casa con Pecorino Stagionato"
+          },
+          {
+            nome: "Formaggio Maturo di Pecora al Timo",
+            img: "immagini/07_pecora_maturo_timo.jpg",
+            badges: ["Latte intero di pecora pastorizzato", "Maturo (Teano · Galluccio · Roccamonfina)", "Intensità: Equilibrato / Deciso"],
+            ingredienti: "Latte intero di pecora pastorizzato, caglio, sale, timo.",
+            desc: "Specialità tipica delle zone di Teano, Galluccio e Roccamonfina in vari formati e pezzature. Pasta soda con profumo balsamico naturale di timo.",
+            cons: "Carta traspirante nel ripiano meno freddo; fuori dal frigo 30 minuti prima del servizio.",
+            abb: "Pere, noci, miele millefiori, pane integrale.",
+            ricetta: "Insalata tiepida di pere, noci e scaglie di Formaggio al Timo"
+          },
+          {
+            nome: "Pecorini Aromatizzati Artigianali",
+            img: "immagini/08_pecora_aromatizzati.jpg",
+            badges: ["Latte intero di pecora pastorizzato", "Semistagionato / Maturo", "Intensità: Equilibrata / Decisa"],
+            ingredienti: "Latte intero di pecora pastorizzato, caglio, sale e aromi naturali (peperoncino, pepe nero intero, finocchietto, rucola, noci, pistacchio; tartufo secondo stagione).",
+            desc: "Sette caratteri diversi: dal calore del peperoncino e pepe nero intero alla freschezza di rucola e finocchietto, alla dolcezza di noci e pistacchio, fino al tartufo presente saltuariamente.",
+            cons: "Avvolgere ogni gusto separatamente nella propria carta per preservare i profumi.",
+            abb: "Pane poco salato, grissini, salumi del tagliere.",
+            ricetta: "Il tagliere rustico del mercato"
+          },
+          {
+            nome: "Ricotta di Pecora Fresca",
+            img: "immagini/09_pecora_ricotta_fresca.jpg",
+            badges: ["Siero di latte di pecora", "Freschissima", "Intensità: Delicato"],
+            ingredienti: "Siero e latte intero di pecora pastorizzato.",
+            desc: "Morbida, soffice e naturalmente dolce, dalla grana fine e leggera, adatta sia a tavola sia ai ripieni e ai dolci di casa.",
+            cons: "Ben coperta nella parte più fredda del frigo; consumare entro 2–3 giorni.",
+            abb: "Miele di castagno, scorza di limone o pane tostato ed erbe.",
+            ricetta: "Torta salata campagnola con Ricotta di Pecora Fresca"
+          },
+          {
+            nome: "Ricotta di Pecora Stagionata \"Marzellina\"",
+            img: "immagini/09_pecora_ricotta_fresca.jpg",
+            badges: ["Ricotta di pecora", "Stagionata (naturale, timo o peperoncino)", "Intensità: Equilibrato / Deciso"],
+            ingredienti: "Siero e latte di pecora, sale; varianti con timo o peperoncino.",
+            desc: "Caratteristica forma allungata e pasta asciutta e compatta, pronta da grattugiare o tagliare a lamelle al naturale, al timo o al peperoncino.",
+            cons: "In carta alimentare o panno asciutto in frigo; si mantiene bene per settimane.",
+            abb: "Paste al pomodoro rustico, verdure al forno, bruschette.",
+            ricetta: "Paccheri al pomodoro rustico con Marzellina grattugiata"
+          }
+        ],
+        bovino: [
+          {
+            nome: "Scamorze e Scamorzine Fresche",
+            img: "immagini/11_bovino_scamorze_fresche.jpg",
+            badges: ["Latte di mucca", "Fresca", "Intensità: Delicato"],
+            ingredienti: "Latte di mucca, caglio, sale.",
+            desc: "Pasta filata candida, lucida ed elastica; tenera a crudo e filante al forno senza rilasciare acqua eccessiva.",
+            cons: "Ben chiusa nella parte alta del frigo entro 4–5 giorni.",
+            abb: "Capocollo, verdure grigliate, pomodorini e origano.",
+            ricetta: "Scamorzine fresche al forno in coccio con pomodorini"
+          },
+          {
+            nome: "Caciocavallo Fresco (circa 7 giorni)",
+            img: "immagini/12_bovino_caciocavallo_fresco_7gg.jpg",
+            badges: ["Latte di mucca", "Fresco (ca. 7 giorni)", "Intensità: Delicato"],
+            ingredienti: "Latte di mucca, caglio, sale.",
+            desc: "Crosta sottile avorio chiaro e pasta bianca morbida. Dolce a crudo, eccezionale passato velocemente su piastra rovente.",
+            cons: "Carta per formaggi nel cassetto meno freddo del frigo.",
+            abb: "Pane casereccio abbrustolito, funghi, soppressata.",
+            ricetta: "Caciocavallo fresco alla piastra con erbe aromatiche"
+          },
+          {
+            nome: "Caciocavallo Semistagionato (30 – 60 giorni)",
+            img: "immagini/13_bovino_caciocavallo_semistagionato.jpg",
+            badges: ["Latte di mucca", "30 – 60 giorni", "Intensità: Equilibrato"],
+            ingredienti: "Latte di mucca, caglio, sale.",
+            desc: "Crosta dorata e pasta pastosa color paglierino chiaro, con note di burro fuso e sapidità equilibrata.",
+            cons: "Carta traspirante in frigo; 30 minuti fuori prima del taglio.",
+            abb: "Salsiccia stagionata, olive infornate, confettura di pere.",
+            ricetta: "Ideale su crostoni caldi e torte salate rustiche"
+          },
+          {
+            nome: "Caciocavallo Stagionato (180 giorni e oltre)",
+            img: "immagini/13_bovino_caciocavallo_semistagionato.jpg",
+            badges: ["Latte di mucca", "180 giorni e oltre", "Intensità: Deciso"],
+            ingredienti: "Latte di mucca, caglio, sale.",
+            desc: "Crosta spessa ambrata e pasta leggermente scagliosa dai profumi di nocciola e fieno, con finale pieno e lievemente piccante.",
+            cons: "Telo di cotone o carta da formaggi in frigo; ambientare almeno 40 minuti.",
+            abb: "Miele di castagno, noci, fichi secchi, soppressata.",
+            ricetta: "Rigatoni con zucchine e crema di Caciocavallo stagionato"
+          }
+        ],
+        salumi: [
+          {
+            nome: "Soppressata Stagionata (Salumificio Antonucci)",
+            img: "immagini/15_salumi_soppressata.jpg",
+            badges: ["Carne suina italiana", "Stagionatura ca. 45 giorni", "Intensità: Deciso"],
+            ingredienti: "Carne magra di prosciutto e cubetti di lardo tagliati a mano.",
+            desc: "Ricetta tradizionale matesina del Salumificio Antonucci di Alife: fetta soda con mosaico netto tra magro e grasso dolce.",
+            cons: "Carta alimentare o panno nella parte bassa del frigo; 15 minuti fuori prima di affettare.",
+            abb: "Formaggio maturo al timo, caciocavallo stagionato, pane caldo.",
+            ricetta: "Il tagliere rustico del mercato"
+          },
+          {
+            nome: "Salsiccia Stagionata dolce o piccante (Antonucci)",
+            img: "immagini/16_salumi_salsiccia_stagionata.jpg",
+            badges: ["Carne suina selezionata", "Stagionatura naturale", "Intensità: Equilibrato / Deciso"],
+            ingredienti: "Carne suina a grana media e spezie tradizionali (dolce o piccante).",
+            desc: "Asciugatura lenta che lascia la fetta compatta ma morbida al morso, dal profumo pulito.",
+            cons: "Intera in luogo fresco e asciutto; dopo il taglio in frigo protetta con carta da forno.",
+            abb: "Pecorino scamosciato, caciocavallo semistagionato, olive nere.",
+            ricetta: "Il tagliere rustico del mercato"
+          },
+          {
+            nome: "Salame Tipo Napoli e Salame Paesano (Antonucci)",
+            img: "immagini/17_salumi_salame_napoli_paesano.jpg",
+            badges: ["Carne suina selezionata", "Budello naturale", "Intensità: Equilibrato"],
+            ingredienti: "Carne suina, pepe nero in grani (tipo Napoli) e spezie.",
+            desc: "Il tipo Napoli offre macina netta e pepe nero in grani; il paesano una grana rustica equilibrata e dolce.",
+            cons: "Carta alimentare nella zona meno fredda del frigorifero.",
+            abb: "Pecorino primo sale, scamorzine fresche, pane casereccio.",
+            ricetta: "Il tagliere rustico del mercato"
+          },
+          {
+            nome: "Capocollo Stagionato (Salumificio Antonucci)",
+            img: "immagini/18_salumi_capocollo.jpg",
+            badges: ["Taglio intero di suino", "Stagionatura naturale", "Intensità: Equilibrato"],
+            ingredienti: "Taglio superiore del collo di suino, sale e spezie.",
+            desc: "Alterna parte magra soda a sottili venature di grasso che mantengono la fetta tenera e profumata.",
+            cons: "Proteggere il taglio con carta alimentare in frigo.",
+            abb: "Scamorza fresca, pecorino primo sale, fichi di stagione.",
+            ricetta: "Il tagliere rustico del mercato"
+          },
+          {
+            nome: "Pancetta e Guanciale Stagionati (Antonucci)",
+            img: "immagini/19_salumi_pancetta_guanciale.jpg",
+            badges: ["Carne suina", "Stagionatura naturale", "Intensità: Deciso"],
+            ingredienti: "Pancetta tesa/arrotolata (dolce o piccante) o guanciale stagionato.",
+            desc: "Pancetta morbida e stratificata per pane caldo; guanciale tenace e aromatico ideale per rosolature in padella.",
+            cons: "Carta da forno o panno asciutto in frigorifero.",
+            abb: "Pecorino stagionato 90–360 gg, marzellina grattugiata.",
+            ricetta: "Paste tradizionali con pecorino stagionato"
+          },
+          {
+            nome: "Filone e Lonzardo Stagionati (Antonucci)",
+            img: "immagini/18_salumi_capocollo.jpg",
+            badges: ["Lombo di suino magro", "Stagionatura fino a 90 gg", "Intensità: Delicato / Equilibrato"],
+            ingredienti: "Lombo intero di suino in budello naturale.",
+            desc: "Salumi magri e leggeri (il filone stagiona circa 90 giorni) dal taglio compatto e gusto pulito poco invadente.",
+            cons: "Avvolgere con cura nella carta traspirante per non farlo asciugare troppo.",
+            abb: "Scamorzine fresche, pecorino alle noci o al finocchietto.",
+            ricetta: "Il tagliere rustico del mercato"
+          }
+        ]
+      };
+
+      function renderCatalog(key, containerId) {
+        const container = document.getElementById(containerId);
+        container.innerHTML = "";
+        CATALOG[key].forEach(function (item) {
+          const el = document.createElement("article");
+          el.className = "prod-card";
+          el.innerHTML =
+            '<figure class="media-fig">' +
+              '<img class="media-img" src="' + item.img + '" alt="' + item.nome.replace(/"/g, "&quot;") + '" loading="lazy" />' +
+              '<figcaption class="media-cap">Immagine illustrativa</figcaption>' +
+            "</figure>" +
+            "<div>" +
+              '<div class="prod-status">Al banco secondo stagione · Prenotabile per il prossimo mercato</div>' +
+              '<h3 class="h3">' + item.nome + "</h3>" +
+              '<div class="badges">' + item.badges.map(b => '<span class="badge">' + b + "</span>").join("") + "</div>" +
+              '<p class="prod-detail-line"><strong>Ingredienti:</strong> ' + item.ingredienti + "</p>" +
+              '<p class="prod-detail-line">' + item.desc + "</p>" +
+              '<p class="prod-detail-line"><strong>Come conservarlo:</strong> ' + item.cons + "</p>" +
+              '<p class="prod-detail-line"><strong>Abbinamenti:</strong> ' + item.abb + "</p>" +
+              '<p class="prod-detail-line"><strong>In cucina:</strong> ' + item.ricetta + "</p>" +
+              '<div class="btn-row" style="margin-top:12px;">' +
+                '<button class="btn btn-primary" data-page="prenota" type="button">Prenota per il prossimo mercato</button>' +
+              "</div>" +
+            "</div>";
+          container.appendChild(el);
+        });
+      }
+
+      renderCatalog("pecora", "list-pecora");
+      renderCatalog("bovino", "list-bovino");
+      renderCatalog("salumi", "list-salumi");
+
+      const navList = document.getElementById("nav-list");
+      const menuToggle = document.getElementById("menu-toggle");
+      const validPages = ["home", "prodotti", "pecora", "bovino", "salumi", "territori", "ricette", "mercati", "prenota"];
+
+      function showPage(pageId) {
+        if (validPages.indexOf(pageId) === -1) pageId = "home";
+        document.querySelectorAll(".page-view").forEach(function (sec) {
+          sec.classList.toggle("is-active", sec.id === "page-" + pageId);
+        });
+        document.querySelectorAll(".nav-btn").forEach(function (btn) {
+          const p = btn.getAttribute("data-page");
+          const isProdChild = (p === "prodotti" && ["prodotti", "pecora", "bovino", "salumi"].indexOf(pageId) !== -1);
+          btn.classList.toggle("is-active", p === pageId || isProdChild);
+        });
+        navList.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        if (window.location.hash !== "#" + pageId) {
+          history.replaceState(null, "", "#" + pageId);
+        }
+      }
+
+      document.body.addEventListener("click", function (e) {
+        const trigger = e.target.closest("[data-page]");
+        if (trigger) {
+          e.preventDefault();
+          showPage(trigger.getAttribute("data-page"));
+        }
+      });
+
+      menuToggle.addEventListener("click", function () {
+        const open = navList.classList.toggle("is-open");
+        menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+
+      const initialHash = (window.location.hash || "#home").replace("#", "");
+      showPage(initialHash);
+    })();
+  </script>
+</body>
+</html>
