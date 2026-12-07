@@ -507,8 +507,8 @@
     .wa-chip button { border: none; background: transparent; color: var(--secondary); font-weight: 700; cursor: pointer; font-size: 14px; }
     .wa-two-col { display: grid; grid-template-columns: 1fr 1.3fr; gap: 12px; }
     .wa-input, .wa-textarea {
-      width: 100%; font-family: inherit; font-size: 14px; color: var(--text);
-      background: var(--white); border: 1.5px solid var(--border); border-radius: 8px; padding: 9px 11px;
+      width: 100%; font-family: inherit; font-size: 16px; color: var(--text);
+      background: var(--white); border: 1.5px solid var(--border); border-radius: 8px; padding: 10px 11px;
     }
     .wa-textarea { min-height: 70px; resize: vertical; }
     .wa-error {
@@ -605,15 +605,21 @@
     .footer-muted { color: #D5CCC0; font-size: 12.5px; }
 
     @media (max-width: 780px) {
+      .sec { padding: 26px 14px; }
       .menu-toggle { display: inline-block; }
       .nav-list { display: none; width: 100%; flex-direction: column; align-items: stretch; padding-top: 10px; }
       .nav-list.is-open { display: flex; }
-      .dropdown { position: static; box-shadow: none; border: none; background: var(--bg-alt); margin-top: 4px; }
+      .dropdown { display: block; position: static; box-shadow: none; border: none; background: var(--bg-alt); margin: 4px 0 4px 12px; }
       .hero-grid, .grid-3, .grid-2, .split-rosa, .prod-card, .wa-prod-grid, .wa-two-col, .rc-grid, .rc-detail-cols {
         grid-template-columns: 1fr;
       }
       .pm-actions { width: 100%; min-width: 0; }
       .pm-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 480px) {
+      .wa-market-grid { grid-template-columns: 1fr; }
+      .btn-row .btn { width: 100%; }
     }
   </style>
 </head>
@@ -980,8 +986,8 @@
           <div id="wa-root"></div>
           <div class="note-box">
             <strong>Contatti diretti di riserva:</strong><br />
-            WhatsApp / Telefono principale: <a href="tel:+393208870703" target="_blank" rel="noopener noreferrer"><strong>320 887 0703</strong></a> (<a href="https://wa.me/393208870703" target="_blank" rel="noopener noreferrer">Chat WhatsApp</a>) ·
-            Secondario: <a href="tel:+393293154460" target="_blank" rel="noopener noreferrer"><strong>329 315 4460</strong></a> (<a href="https://wa.me/393293154460" target="_blank" rel="noopener noreferrer">Chat WhatsApp</a>)<br />
+            WhatsApp / Telefono principale: <a href="tel:+393208870703"><strong>320 887 0703</strong></a> (<a href="https://wa.me/393208870703" target="_blank" rel="noopener noreferrer">Chat WhatsApp</a>) ·
+            Secondario: <a href="tel:+393293154460"><strong>329 315 4460</strong></a> (<a href="https://wa.me/393293154460" target="_blank" rel="noopener noreferrer">Chat WhatsApp</a>)<br />
             <span style="color:var(--muted);">Consiglio pratico: per permetterci di preparare tutto al meglio, invia la prenotazione preferibilmente entro la sera prima del mercato.</span>
           </div>
         </div>
