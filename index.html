@@ -621,6 +621,36 @@
       .wa-market-grid { grid-template-columns: 1fr; }
       .btn-row .btn { width: 100%; }
     }
+
+    /* Modale statistiche nascosto (accessibile solo con 6 tap) */
+    #secretStatsTrigger { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+    .stats-backdrop {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(44, 42, 41, 0.58);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .stats-backdrop.is-open { display: flex; }
+    .stats-modal {
+      width: 100%; max-width: 420px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 14px;
+      box-shadow: 0 18px 42px rgba(0,0,0,0.22); padding: 20px; color: var(--text);
+    }
+    .stats-modal-head {
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 14px;
+    }
+    .stats-modal-head h3 { margin: 0; font-size: 1.15rem; color: var(--primary); }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 14px;
+    }
+    .stats-box {
+      background: var(--bg-alt); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 8px; text-align: center;
+    }
+    .stats-num { font-size: 1.45rem; font-weight: 700; color: var(--text); line-height: 1.2; }
+    .stats-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 3px; }
+    .stats-note { font-size: 0.82rem; color: var(--muted); margin: 0 0 14px; line-height: 1.45; }
+    .stats-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; }
   </style>
 </head>
 <body>
@@ -997,12 +1027,40 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <strong>Forme di Stagione · Formaggi artigianali di pecora, latticini vaccini e salumi del Salumificio Antonucci (Alife)</strong>
+      <strong id="secretStatsTrigger">Forme di Stagione · Formaggi artigianali di pecora, latticini vaccini e salumi del Salumificio Antonucci (Alife)</strong>
       <span>Mercati (08:00 – 12:00): Lunedì Roccamonfina (P.zza N. Amore) · Mercoledì Venafro (Via Maiella) · Sabato Teano (P.zza Vescovato) · Domenica Galluccio (Via Mazzini)</span>
       <span>Prenotazioni WhatsApp: 320 887 0703 · 329 315 4460</span>
       <span class="footer-muted">Prodotti artigianali soggetti a stagionalità. Vetrina informativa con prenotazione diretta per il ritiro al banco. Immagini illustrative in attesa degli scatti reali dal banco.</span>
     </div>
   </footer>
+
+  <div class="stats-backdrop" id="secretStatsModal" aria-hidden="true">
+    <div class="stats-modal" role="dialog" aria-modal="true" aria-labelledby="secretStatsTitle">
+      <div class="stats-modal-head">
+        <h3 id="secretStatsTitle">Statistiche private del sito</h3>
+        <button type="button" class="btn btn-outline" id="statsCloseBtn" style="padding:5px 10px; font-size:0.85rem;">Chiudi</button>
+      </div>
+      <div class="stats-grid">
+        <div class="stats-box">
+          <div class="stats-num" id="statsUnique">—</div>
+          <div class="stats-lbl">Visite uniche</div>
+        </div>
+        <div class="stats-box">
+          <div class="stats-num" id="statsRepeat">—</div>
+          <div class="stats-lbl">Visite ripetute</div>
+        </div>
+        <div class="stats-box">
+          <div class="stats-num" id="statsTotal">—</div>
+          <div class="stats-lbl">Totale visite</div>
+        </div>
+      </div>
+      <p class="stats-note" id="statsStatusNote">Caricamento dati in corso...</p>
+      <div class="stats-actions">
+        <button type="button" class="btn btn-outline" id="statsExcludeBtn" style="font-size:0.85rem; padding:8px 12px;"></button>
+        <button type="button" class="btn btn-primary" id="statsRefreshBtn" style="font-size:0.85rem; padding:8px 12px;">Aggiorna</button>
+      </div>
+    </div>
+  </div>
 
   <script>
     /* =========================================================================
@@ -1724,6 +1782,131 @@
 
       const initialHash = (window.location.hash || "#home").replace("#", "");
       showPage(initialHash, false);
+
+      /* =========================================================================
+       * CONTATORE VISITE NASCOSTO (6 tap consecutivi su #secretStatsTrigger)
+       * ========================================================================= */
+      (function initSecretStats() {
+        const API_BASE = "https://countapi.mileshilliard.com/api/v1";
+        const KEY_UNIQUE = "forme_di_stagione_visite_uniche_v1";
+        const KEY_REPEAT = "forme_di_stagione_visite_ripetute_v1";
+        const LS_KNOWN = "fds_visit_known_v1";
+        const LS_EXCLUDE = "fds_exclude_stats_v1";
+        const SS_COUNTED = "fds_session_counted_v1";
+
+        const trigger = document.getElementById("secretStatsTrigger");
+        const modal = document.getElementById("secretStatsModal");
+        const closeBtn = document.getElementById("statsCloseBtn");
+        const refreshBtn = document.getElementById("statsRefreshBtn");
+        const excludeBtn = document.getElementById("statsExcludeBtn");
+        const elUnique = document.getElementById("statsUnique");
+        const elRepeat = document.getElementById("statsRepeat");
+        const elTotal = document.getElementById("statsTotal");
+        const elNote = document.getElementById("statsStatusNote");
+
+        function isExcluded() {
+          try { return localStorage.getItem(LS_EXCLUDE) === "1"; } catch (e) { return false; }
+        }
+
+        function updateExcludeBtn() {
+          const ex = isExcluded();
+          excludeBtn.textContent = ex ? "Dispositivo escluso (riattiva)" : "Escludi questo dispositivo";
+        }
+
+        function recordVisit() {
+          if (isExcluded()) return;
+          try {
+            if (sessionStorage.getItem(SS_COUNTED) === "1") return;
+            sessionStorage.setItem(SS_COUNTED, "1");
+          } catch (e) {}
+
+          let isRepeat = false;
+          try {
+            isRepeat = localStorage.getItem(LS_KNOWN) === "1";
+            if (!isRepeat) localStorage.setItem(LS_KNOWN, "1");
+          } catch (e) {}
+
+          const key = isRepeat ? KEY_REPEAT : KEY_UNIQUE;
+          fetch(API_BASE + "/hit/" + key, { mode: "cors", cache: "no-store" }).catch(function () {});
+        }
+
+        async function fetchCount(key) {
+          const res = await fetch(API_BASE + "/get/" + key, { mode: "cors", cache: "no-store" });
+          if (res.status === 404) return 0;
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          const num = parseInt(data && data.value, 10);
+          return Number.isFinite(num) ? num : 0;
+        }
+
+        async function loadStats() {
+          elNote.textContent = "Aggiornamento statistiche in corso...";
+          try {
+            const vals = await Promise.all([fetchCount(KEY_UNIQUE), fetchCount(KEY_REPEAT)]);
+            const unique = vals[0];
+            const repeat = vals[1];
+            const total = unique + repeat;
+            const pct = total > 0 ? Math.round((repeat / total) * 100) : 0;
+            elUnique.textContent = String(unique);
+            elRepeat.textContent = String(repeat);
+            elTotal.textContent = String(total);
+            elNote.textContent = "Tasso di ritorno: " + pct + "% · I dati distinguono i nuovi dispositivi (unici) da chi torna a visitare il sito.";
+          } catch (err) {
+            elNote.textContent = "Impossibile leggere il contatore in questo momento. Riprova tra poco.";
+          }
+        }
+
+        function openModal() {
+          updateExcludeBtn();
+          modal.classList.add("is-open");
+          modal.setAttribute("aria-hidden", "false");
+          loadStats();
+        }
+
+        function closeModal() {
+          modal.classList.remove("is-open");
+          modal.setAttribute("aria-hidden", "true");
+        }
+
+        let tapCount = 0;
+        let lastTapTime = 0;
+        if (trigger) {
+          trigger.addEventListener("click", function () {
+            const now = Date.now();
+            if (now - lastTapTime > 1500) {
+              tapCount = 1;
+            } else {
+              tapCount += 1;
+            }
+            lastTapTime = now;
+            if (tapCount >= 6) {
+              tapCount = 0;
+              openModal();
+            }
+          });
+        }
+
+        closeBtn.addEventListener("click", closeModal);
+        refreshBtn.addEventListener("click", loadStats);
+        excludeBtn.addEventListener("click", function () {
+          try {
+            if (isExcluded()) {
+              localStorage.removeItem(LS_EXCLUDE);
+            } else {
+              localStorage.setItem(LS_EXCLUDE, "1");
+            }
+          } catch (e) {}
+          updateExcludeBtn();
+        });
+        modal.addEventListener("click", function (e) {
+          if (e.target === modal) closeModal();
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && modal.classList.contains("is-open")) closeModal();
+        });
+
+        recordVisit();
+      })();
     })();
   </script>
 </body>
